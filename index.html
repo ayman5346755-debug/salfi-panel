@@ -588,7 +588,29 @@ async function handle(path, opts){
 
 onAuthStateChanged(auth, () => {});
 try{ await loadMediaCfg(); }catch(e){}
-window.FBAPI = {handle, auth, db};
+
+/* إشعار فوري: يشغّل GitHub Action يبعت FCM لكل الأجهزة المسجّلة */
+let GH_ACTIONS = "", GH_REPO_PANEL = "ayman5346755-debug/salfi-panel", GH_WF = "notify.yml";
+async function notifyRemote(title, body){
+  try{
+    if(!GH_ACTIONS){
+      const snap = await getDoc(doc(db, "settings", "media"));
+      const d = snap.exists() ? snap.data() : null;
+      if(!d || !d.gh_actions_token) return {ok:false, why:"no token"};
+      GH_ACTIONS = String(d.gh_actions_token);
+      if(d.panel_repo) GH_REPO_PANEL = String(d.panel_repo);
+      if(d.workflow) GH_WF = String(d.workflow);
+    }
+    const r = await fetch("https://api.github.com/repos/" + GH_REPO_PANEL + "/actions/workflows/" + GH_WF + "/dispatches", {
+      method:"POST",
+      headers:{Authorization:"Bearer " + GH_ACTIONS, Accept:"application/vnd.github+json", "Content-Type":"application/json"},
+      body: JSON.stringify({ref:"main", inputs:{title:String(title||""), body:String(body||""), topic:""}})
+    });
+    return {ok: r.status === 204 || r.status === 200, status: r.status};
+  }catch(e){ return {ok:false, err:String(e)}; }
+}
+
+window.FBAPI = {handle, auth, db, notifyRemote};
 window.__fbResolve();
 </script>
 
@@ -1233,7 +1255,11 @@ async function sendNotif(){
   if($("n_product").value) rec.product=$("n_product").value;
   if($("n_user").value) rec.user=$("n_user").value;
   const r=await api("/api/collections/notifications/records",{method:"POST",body:JSON.stringify(rec)});
-  if(r.status<400){ $("n_title").value=""; $("n_body").value=""; toast("تم إرسال الإشعار 🔔","ok"); loadAll(); }
+  if(r.status<400){
+    $("n_title").value=""; $("n_body").value=""; toast("تم إرسال الإشعار 🔔","ok");
+    if(window.FBAPI&&window.FBAPI.notifyRemote){ window.FBAPI.notifyRemote(title,body); }
+    loadAll();
+  }
   else toast("تعذر الإرسال","bad");
 }
 function renderNotifications(){
