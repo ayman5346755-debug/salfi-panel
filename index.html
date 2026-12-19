@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1120">
+<title>سلفي — لوحة التحكم</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
+<style>
+:root{--bg:#0b1120;--bg2:#111a2e;--card:#16203a;--card2:#1b2745;--line:#26334f;--txt:#eaf0ff;--mut:#8ea0c4;
+--gold:#f5c451;--gold2:#e0a92c;--ok:#38d39f;--bad:#ff5d6c;--r:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:radial-gradient(1200px 700px at 85% -10%,#1d2b52 0%,transparent 60%),radial-gradient(900px 600px at 0% 100%,#17233f 0%,transparent 55%),var(--bg);
+color:var(--txt);font-family:"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh;font-size:15px}
+a{color:var(--gold);text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;outline:0}
+input,select,textarea{font-family:inherit;font-size:15px;width:100%;background:#0e1730;border:1px solid var(--line);color:var(--txt);padding:12px 14px;border-radius:12px;outline:0}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,196,81,.13)}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#2b3a5c;border-radius:9px}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.loginbox{width:100%;max-width:400px;background:linear-gradient(180deg,#16203a,#101a30);border:1px solid var(--line);border-radius:24px;padding:30px 24px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.logo-ring{width:88px;height:88px;margin:0 auto 14px;border-radius:50%;background:conic-gradient(from 180deg,var(--gold),#fff3cf,var(--gold2),var(--gold));display:flex;align-items:center;justify-content:center;font-size:40px;box-shadow:0 0 40px rgba(245,196,81,.35)}
+.loginbox h1{margin:0 0 4px;text-align:center;font-size:26px}
+.loginbox p.sub{margin:0 0 20px;text-align:center;color:var(--mut);font-size:13px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{flex:1;padding:11px;border-radius:12px;background:#121c33;border:1px solid var(--line);color:var(--mut);font-size:13.5px;font-weight:700}
+.tabs button.on{background:linear-gradient(145deg,var(--gold),var(--gold2));color:#241a02;border-color:transparent}
+#app{display:none}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(11,17,32,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.brand .dot{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:18px;background:linear-gradient(145deg,var(--gold),var(--gold2));color:#241a02}
+.spacer{flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+.layout{display:flex;gap:16px;padding:16px;max-width:1280px;margin:0 auto;align-items:flex-start}
+.side{width:216px;flex:0 0 216px;position:sticky;top:74px;display:flex;flex-direction:column;gap:6px}
+.nav{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;color:var(--mut);background:transparent;font-size:14.5px;font-weight:600;transition:.18s;text-align:right;width:100%}
+.nav:hover{background:#16203a;color:var(--txt)}
+.nav.on{background:linear-gradient(90deg,rgba(245,196,81,.18),rgba(245,196,81,.03));color:var(--gold);box-shadow:inset 0 0 0 1px rgba(245,196,81,.28)}
+.nav i{font-style:normal;font-size:17px;width:22px;text-align:center}
+.badge{margin-right:auto;background:var(--bad);color:#fff;font-size:11px;padding:1px 7px;border-radius:999px;font-weight:700}
+.main{flex:1;min-width:0;padding-bottom:90px}
+.page{display:none}.page.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.h2{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:19px}
+.h2 small{color:var(--mut);font-weight:400;font-size:12.5px}
+.grid{display:grid;gap:12px}.g4{grid-template-columns:repeat(4,1fr)}
+.stat{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:16px;position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;inset:auto -30px -40px auto;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(245,196,81,.16),transparent 65%)}
+.stat .k{color:var(--mut);font-size:12.5px;margin-bottom:8px}
+.stat .v{font-size:26px;font-weight:800}
+.stat .v small{font-size:13px;color:var(--mut);font-weight:500}
+.card{background:linear-gradient(170deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.row{display:flex;align-items:center;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:linear-gradient(145deg,var(--gold),var(--gold2));color:#241a02;font-weight:800;padding:12px 18px;border-radius:13px;font-size:14px;transition:.16s;box-shadow:0 10px 24px rgba(224,169,44,.25)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#1a2542;color:var(--txt);box-shadow:none;border:1px solid var(--line)}
+.btn.danger{background:linear-gradient(145deg,#ff6b78,#e0434f);color:#fff}
+.btn.sm{padding:8px 12px;font-size:13px;border-radius:11px}
+.btn.full{width:100%}
+.item{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;background:#121c33;border:1px solid var(--line);margin-bottom:9px}
+.item img{width:58px;height:58px;border-radius:12px;object-fit:cover;background:#0c1426;flex:0 0 58px}
+.item .t{flex:1;min-width:0}
+.item .t b{display:block;font-size:14.5px;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .t span{color:var(--mut);font-size:12.5px}
+.price{color:var(--gold);font-weight:800;white-space:nowrap}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700}
+.p-new{background:rgba(76,215,232,.16);color:#4cd7e8}
+.p-confirmed{background:rgba(245,196,81,.16);color:var(--gold)}
+.p-shipped{background:rgba(120,140,255,.16);color:#9aa8ff}
+.p-delivered{background:rgba(56,211,159,.16);color:var(--ok)}
+.p-cancelled{background:rgba(255,93,108,.16);color:var(--bad)}
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;background:rgba(4,8,18,.72);backdrop-filter:blur(6px)}
+.modal.on{display:flex}
+.sheet{width:100%;max-width:620px;max-height:92vh;overflow:auto;background:linear-gradient(180deg,#16203a,#0f1830);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:20px}
+.sheet h3{margin:0 0 14px;font-size:18px;display:flex;align-items:center;gap:8px}
+.sheet h3 button{margin-right:auto;background:#1a2542;color:var(--mut);width:32px;height:32px;border-radius:10px;font-size:16px}
+.f{margin-bottom:12px}.f label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.filebtn{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border:1.5px dashed var(--line);border-radius:14px;color:var(--mut);font-size:13.5px;background:#0e1730}
+.preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.preview div{position:relative;width:74px;height:74px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.preview img{width:100%;height:100%;object-fit:cover}
+.preview button{position:absolute;top:2px;left:2px;background:rgba(0,0,0,.65);color:#fff;border-radius:6px;width:20px;height:20px;font-size:12px;display:grid;place-items:center}
+.chatwrap{display:grid;grid-template-columns:280px 1fr;gap:12px}
+.convlist{background:#121c33;border:1px solid var(--line);border-radius:var(--r);overflow:auto;max-height:70vh}
+.conv{padding:12px;border-bottom:1px solid #1d2843;cursor:pointer;display:flex;gap:10px;align-items:center}
+.conv:hover{background:#16203a}.conv.on{background:linear-gradient(90deg,rgba(245,196,81,.15),transparent)}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(145deg,#2b3a5c,#1b2745);display:grid;place-items:center;font-weight:800;color:var(--gold);flex:0 0 40px}
+.conv .t{flex:1;min-width:0}
+.conv .t b{font-size:13.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conv .t span{font-size:12px;color:var(--mut);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thread{display:flex;flex-direction:column;background:#0d1730;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px;max-height:56vh;min-height:300px}
+.bub{max-width:78%;padding:9px 13px;border-radius:16px;font-size:14px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.bub.a{align-self:flex-start;background:linear-gradient(145deg,#22304f,#1a2540)}
+.bub.c{align-self:flex-end;background:linear-gradient(145deg,#f5c451,#e0a92c);color:#241a02;font-weight:600}
+.bub .tm{display:block;font-size:10.5px;opacity:.65;margin-top:4px;text-align:left}
+.bub .ctx{display:block;font-size:11.5px;opacity:.8;margin-bottom:5px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.07)}
+.sendrow{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:#121c33}
+.seg{display:flex;gap:6px;overflow:auto;padding-bottom:4px;margin-bottom:12px}
+.seg button{padding:9px 14px;border-radius:12px;background:#121c33;border:1px solid var(--line);color:var(--mut);font-size:13px;font-weight:600;white-space:nowrap}
+.seg button.on{background:linear-gradient(145deg,var(--gold),var(--gold2));color:#241a02;border-color:transparent}
+.empty{text-align:center;color:var(--mut);padding:34px 10px;font-size:14px}
+.empty .big{font-size:44px;margin-bottom:8px;opacity:.6}
+.toast{pointer-events:none;position:fixed;bottom:22px;left:50%;transform:translate(-50%,60px);z-index:99;background:#1c2743;border:1px solid var(--line);color:var(--txt);padding:12px 20px;border-radius:14px;font-size:14px;font-weight:600;opacity:0;transition:.25s;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.toast.ok{border-color:rgba(56,211,159,.5)}.toast.bad{border-color:rgba(255,93,108,.5)}
+.sep{height:1px;background:var(--line);margin:16px 0}
+.mini{font-size:12px;color:var(--mut)}
+.zone{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.zone input{padding:9px 11px}
+.bottomnav{display:none}
+.stars{color:var(--gold);font-size:15px;letter-spacing:1px}
+.notifcard{background:linear-gradient(150deg,#16203a,#101a30);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.notifcard b{display:block;margin-bottom:4px;font-size:15px}
+.notifcard p{margin:0;color:var(--mut);font-size:13px;line-height:1.6}
+.lowstk{color:var(--bad);font-weight:700}
+@media(max-width:900px){
+.g4{grid-template-columns:repeat(2,1fr)}.side{display:none}.layout{padding:12px 12px 100px}
+.chatwrap{grid-template-columns:1fr}.convlist{max-height:34vh}
+.bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:50;background:rgba(13,20,38,.95);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom));justify-content:space-around}
+.bottomnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:transparent;color:var(--mut);font-size:10.5px;font-weight:700;padding:6px 2px;border-radius:12px;position:relative}
+.bottomnav button i{font-style:normal;font-size:19px}.bottomnav button.on{color:var(--gold)}
+.bnav-badge{position:absolute;top:2px;left:50%;transform:translateX(10px);background:var(--bad);color:#fff;font-size:10px;min-width:16px;height:16px;border-radius:999px;display:grid;place-items:center;padding:0 4px}
+}
+.moregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.moregrid button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 8px;border-radius:16px;background:#121c33;border:1px solid var(--line);color:var(--txt);font-size:12.5px;font-weight:700}
+.moregrid button i{font-style:normal;font-size:22px}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="loginbox">
+    <div class="logo-ring">🛍️</div>
+    <h1>سلفي</h1>
+    <p class="sub">لوحة تحكم المتجر — للهواتف والإكسسوارات</p>
+    <div class="tabs">
+      <button id="tabLogin" class="on" onclick="switchTab('login')">دخول</button>
+      <button id="tabSetup" onclick="switchTab('setup')">إنشاء حساب المالك</button>
+    </div>
+    <div id="formLogin">
+      <div class="f"><label>البريد الإلكتروني</label><input id="l_email" type="email" placeholder="you@example.com" autocomplete="username"></div>
+      <div class="f"><label>كلمة المرور</label><input id="l_pw" type="password" placeholder="••••••••" autocomplete="current-password"></div>
+      <button class="btn full" onclick="doLogin()">دخول</button>
+    </div>
+    <div id="formSetup" style="display:none">
+      <div class="f"><label>البريد الإلكتروني (سيكون اسم الدخول)</label><input id="s_email" type="email" placeholder="you@example.com"></div>
+      <div class="f"><label>كلمة المرور</label><input id="s_pw1" type="password" placeholder="8 أحرف على الأقل"></div>
+      <div class="f"><label>تأكيد كلمة المرور</label><input id="s_pw2" type="password" placeholder="••••••••"></div>
+        <button class="btn full" onclick="doSetup()">إنشاء الحساب</button>
+      <p class="sub" style="margin-top:12px;font-size:12px">هذا هو الحساب الذي سيدير المتجر — احفظ البيانات في مكان آمن.</p>
+    </div>
+  </div>
+</div>
+
+<div id="app">
+  <div class="topbar">
+    <div class="brand"><span class="dot">🛍️</span> سلفي</div>
+    <div class="spacer"></div>
+    <span class="chip" id="liveChip">● متصل</span>
+    <a class="btn ghost sm" href="/shop.html" target="_blank">🛍️ المتجر</a>
+    <button class="btn ghost sm" onclick="logout()">خروج</button>
+  </div>
+  <div class="layout">
+    <div class="side" id="sideNav"></div>
+    <div class="main">
+
+      <div class="page on" id="pg-overview">
+        <h2>نظرة عامة <small id="todayLbl"></small></h2>
+        <div class="grid g4" id="stats"></div>
+        <div id="lowStockBox"></div>
+        <div class="sep"></div>
+        <h2>أحدث الطلبات</h2><div id="recentOrders"></div>
+        <div class="sep"></div>
+        <h2>رسائل تحتاج إلى رد</h2><div id="recentChats"></div>
+      </div>
+
+      <div class="page" id="pg-products">
+        <h2>المنتجات <small id="prodCount"></small></h2>
+        <div class="row" style="margin-bottom:12px;flex-wrap:wrap">
+          <button class="btn" onclick="openProduct()">＋ منتج جديد</button>
+          <button class="btn ghost sm" onclick="exportCsv()">⬇️ تصدير Excel</button>
+          <label class="btn ghost sm" for="csvIn" style="margin:0">⬆️ استيراد Excel</label>
+          <input id="csvIn" type="file" accept=".csv,text/csv" style="display:none" onchange="importCsv(this)">
+          <div class="spacer"></div>
+          <input id="prodSearch" placeholder="بحث…" style="max-width:180px" oninput="renderProducts()">
+        </div>
+        <div id="prodList"></div>
+      </div>
+
+      <div class="page" id="pg-orders">
+        <h2>الطلبات</h2>
+        <div class="seg" id="orderSeg"></div>
+        <div id="orderList"></div>
+      </div>
+
+      <div class="page" id="pg-chat">
+        <h2>المحادثات <small>شات لحظي مع العملاء</small></h2>
+        <div class="chatwrap">
+          <div class="convlist" id="convList"></div>
+          <div class="thread" id="thread"></div>
+        </div>
+      </div>
+
+      <div class="page" id="pg-notify">
+        <h2>الإشعارات <small>أرسل إشعاراً إلى جميع العملاء أو إلى عميل واحد</small></h2>
+        <div class="card">
+          <div class="f"><label>عنوان الإشعار</label><input id="n_title" placeholder="مثال: خصم 20% اليوم 🔥"></div>
+          <div class="f"><label>نص الإشعار</label><textarea id="n_body" rows="3" placeholder="اكتب تفاصيل العرض…"></textarea></div>
+          <div class="two">
+            <div class="f"><label>منتج (اختياري — يظهر صورته)</label><select id="n_product"><option value="">— بدون —</option></select></div>
+            <div class="f"><label>عميل معيّن (اختياري)</label><select id="n_user"><option value="">— لكل العملاء —</option></select></div>
+          </div>
+          <button class="btn full" onclick="sendNotif()">🔔 إرسال الإشعار</button>
+        </div>
+        <div class="sep"></div>
+        <h2>الإشعارات المرسلة</h2>
+        <div id="notifList"></div>
+      </div>
+
+      <div class="page" id="pg-reviews">
+        <h2>التقييمات <small>راجع واعتمد تقييمات العملاء</small></h2>
+        <div id="reviewList"></div>
+      </div>
+
+      <div class="page" id="pg-reports">
+        <h2>التقارير</h2>
+        <div class="grid g4" id="reportStats"></div>
+        <div class="sep"></div>
+        <h2>أكثر المنتجات طلباً</h2><div id="topProducts"></div>
+        <div class="sep"></div>
+        <h2>أكثر العملاء شراءً</h2><div id="topCustomers"></div>
+      </div>
+
+      <div class="page" id="pg-cats">
+        <h2>الأقسام</h2>
+        <button class="btn" onclick="openCat()" style="margin-bottom:12px">＋ قسم جديد</button>
+        <div id="catList"></div>
+      </div>
+
+      <div class="page" id="pg-coupons">
+        <h2>كوبونات الخصم</h2>
+        <button class="btn" onclick="openCoupon()" style="margin-bottom:12px">＋ كوبون جديد</button>
+        <div id="couponList"></div>
+      </div>
+
+      <div class="page" id="pg-settings">
+        <h2>الإعدادات</h2>
+
+        <div class="card">
+          <h2 style="font-size:16px;margin-bottom:12px">🔐 حساب المالك</h2>
+          <div class="two">
+            <div class="f"><label>بريد الدخول</label><input id="a_email" type="email" dir="ltr" autocomplete="username"></div>
+            <div class="f"><label>كلمة المرور الحالية</label><input id="a_old" type="password" placeholder="مطلوبة للتغيير"></div>
+          </div>
+          <div class="mini" style="margin:-4px 0 10px">تغيير البريد يحتاج كلمة المرور الحالية، وقد يطلب السيرفر رمز تأكيد يوصلك على البريد الجديد.</div>
+          <div class="two">
+            <div class="f"><label>كلمة المرور الجديدة</label><input id="a_new" type="password" placeholder="8 أحرف على الأقل"></div>
+            <div class="f"><label>تأكيد كلمة المرور</label><input id="a_new2" type="password"></div>
+          </div>
+          <div id="a_codeBox" style="display:none">
+            <div class="f"><label>رمز تأكيد البريد (يوصلك على البريد الجديد)</label><input id="a_code" dir="ltr" inputmode="numeric" placeholder="123456"></div>
+            <button class="btn full ghost" onclick="confirmEmailChange()">تأكيد البريد</button>
+          </div>
+          <div class="f">
+            <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="a_lock" style="width:auto"> 🔒 قفل اللوحة بالبصمة / كلمة مرور الجهاز عند الفتح من التطبيق</label>
+          </div>
+          <button class="btn full" onclick="saveAccount()">حفظ بيانات الحساب</button>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h2 style="font-size:16px;margin-bottom:12px">🤖 الرد التلقائي</h2>
+          <div class="f"><label>نص الرد التلقائي (اتركه فاضي = الرد التلقائي مقفول)</label><textarea id="b_auto" rows="3" placeholder="وصلتنا رسالتك وسنرد عليك في أقرب وقت 🌙"></textarea></div>
+          <div class="two">
+            <div class="f"><label>يبدأ من الساعة</label><input id="b_from" placeholder="22:00" dir="ltr" inputmode="numeric"></div>
+            <div class="f"><label>ينتهي عند الساعة</label><input id="b_to" placeholder="09:00" dir="ltr" inputmode="numeric"></div>
+          </div>
+          <div class="mini" style="margin-bottom:10px">الرد التلقائي يُرسل فور وصول رسالة العميل، خلال هذه الفترة فقط. اترك الوقتين فاضيين ليعمل ٢٤ ساعة.</div>
+          <div class="f"><label>تنبيه المخزون المنخفض عند (0 = مقفول)</label><input id="b_low" type="number" value="3"></div>
+          <button class="btn full" onclick="saveAppSettings()">حفظ نص ووقت الرد التلقائي</button>
+          <div class="mini" style="margin-top:8px">الرد يُرسل من السيرفر لحظة وصول الرسالة، ولا يحتاج بقاء اللوحة مفتوحة.</div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h2 style="font-size:16px;margin-bottom:12px">بيانات المتجر</h2>
+          <div class="two"><div class="f"><label>اسم المتجر (عربي)</label><input id="s_store_ar"></div>
+            <div class="f"><label>Store name (English)</label><input id="s_store_en"></div></div>
+          <div class="two"><div class="f"><label>الوصف القصير (عربي)</label><input id="s_tagline_ar"></div>
+            <div class="f"><label>Tagline (English)</label><input id="s_tagline_en"></div></div>
+          <div class="two"><div class="f"><label>رقم الهاتف / الواتساب</label><input id="s_phone" dir="ltr"></div>
+            <div class="f"><label>رقم دولي (بدون +)</label><input id="s_whatsapp" dir="ltr" placeholder="218944138868"></div></div>
+          <div class="two"><div class="f"><label>العنوان (عربي)</label><input id="s_address_ar"></div>
+            <div class="f"><label>Address (English)</label><input id="s_address_en"></div></div>
+          <div class="two"><div class="f"><label>رمز العملة (عربي)</label><input id="s_currency_ar"></div>
+            <div class="f"><label>Currency (English)</label><input id="s_currency_en"></div></div>
+          <div class="f"><label>شريط إعلان أعلى التطبيق (عربي)</label><input id="s_announcement_ar"></div>
+          <div class="f"><label>Announcement (English)</label><input id="s_announcement_en"></div>
+          <div class="f"><label>من نحن (عربي)</label><textarea id="s_about_ar" rows="3"></textarea></div>
+          <div class="f"><label>About (English)</label><textarea id="s_about_en" rows="3"></textarea></div>
+          <div class="f"><label>تعليمات الحوالة البنكية (عربي)</label><textarea id="s_transfer_info_ar" rows="3"></textarea></div>
+          <div class="two"><div class="f"><label>شحن مجاني فوق (0 = معطّل)</label><input id="s_free_ship_over" type="number" step="0.5"></div>
+            <div class="f"></div></div>
+          <div class="f"><label>طرق الدفع</label>
+            <div class="row" style="gap:16px;margin-top:6px">
+              <label style="display:flex;gap:7px;align-items:center"><input type="checkbox" id="s_cod" style="width:auto"> الدفع عند الاستلام</label>
+              <label style="display:flex;gap:7px;align-items:center"><input type="checkbox" id="s_transfer" style="width:auto"> حوالة بنكية</label>
+            </div></div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h2 style="font-size:16px;margin-bottom:12px">مناطق التوصيل وأسعارها</h2>
+          <div id="zoneList"></div>
+          <button class="btn ghost sm" onclick="addZone()">＋ إضافة منطقة</button>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h2 style="font-size:16px;margin-bottom:12px">روابط التواصل</h2>
+          <div class="two"><div class="f"><label>إنستغرام</label><input id="s_instagram"></div>
+            <div class="f"><label>فيسبوك</label><input id="s_facebook"></div></div>
+          <div class="f"><label>تيك توك</label><input id="s_tiktok"></div>
+        </div>
+        <button class="btn full" style="margin-top:16px" onclick="saveSettings()">حفظ كل الإعدادات</button>
+      </div>
+
+    </div>
+  </div>
+  <div class="bottomnav" id="bottomNav"></div>
+</div>
+
+<div class="modal" id="modal"><div class="sheet"><h3 id="mTitle">عنوان<button onclick="closeModal()">✕</button></h3><div id="mBody"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+/* ============ Salfi panel · Firestore data layer ============ */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut,
+         EmailAuthProvider, reauthenticateWithCredential, updatePassword, updateEmail,
+         onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import { getFirestore, collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, limit, query }
+  from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const FBCFG = {
+  apiKey: "AIzaSyCYzVUl174UcFGA6qkqDFQ86pSOPclPAd4",
+  authDomain: "salfi-store.firebaseapp.com",
+  projectId: "salfi-store",
+  storageBucket: "salfi-store.firebasestorage.app",
+  messagingSenderId: "1001221303411",
+  appId: "1:1001221303411:web:cc4fa172e8d979fa588e06"
+};
+const CLOUD_NAME = "__CLOUD_NAME__";
+const UPLOAD_PRESET = "__UPLOAD_PRESET__";
+
+const app = initializeApp(FBCFG);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+window.FBREADY = new Promise(res => { window.__fbResolve = res; });
+
+function pbNow(){ // PocketBase-like timestamp string, used for created/updated sorting
+  return new Date().toISOString().replace("T"," ").replace("Z","Z");
+}
+function coerce(v){
+  if(typeof v !== "string") return v;
+  if(v === "true") return true;
+  if(v === "false") return false;
+  if(v !== "" && /^-?\d+(\.\d+)?$/.test(v) && v.length < 15) return Number(v);
+  return v;
+}
+function errStatus(e){
+  const c = (e && e.code) || "";
+  if(/permission-denied/.test(c)) return 403;
+  if(/unauthenticated/.test(c)) return 401;
+  if(/not-found/.test(c)) return 404;
+  if(/unavailable|network-request-failed|deadline-exceeded/.test(c)) return 0;
+  return 400;
+}
+function errBody(e){
+  const c = (e && e.code) || "";
+  const m = (e && e.message) || String(e || "");
+  if(/not-found/.test(c)) return {message:"The requested resource wasn't found."};
+  if(/permission-denied/.test(c)) return {message:"Missing or insufficient permissions."};
+  if(/unavailable|network-request-failed/.test(c)) return {message:"تعذر الاتصال بالسيرفر — تحقق من الإنترنت"};
+  return {message: m, code: c};
+}
+async function uploadImage(file){
+  if(!CLOUD_NAME || CLOUD_NAME.indexOf("__") === 0)
+    throw new Error("خدمة الصور غير مهيّأة بعد");
+  const fd = new FormData();
+  fd.append("file", file);
+  fd.append("upload_preset", UPLOAD_PRESET);
+  const r = await fetch("https://api.cloudinary.com/v1_1/" + CLOUD_NAME + "/image/upload", {method:"POST", body:fd});
+  let j = {};
+  try{ j = await r.json(); }catch(e){}
+  if(!r.ok || !j.secure_url){
+    const msg = (j && j.error && j.error.message) || ("فشل رفع الصورة (" + r.status + ")");
+    throw new Error(msg);
+  }
+  return j.secure_url;
+}
+function sortList(items, sort){
+  if(!sort) return items;
+  const desc = sort.charAt(0) === "-";
+  const f = desc ? sort.slice(1) : sort;
+  return items.slice().sort((a,b) => {
+    const x = a[f], y = b[f];
+    if(x == null && y == null) return 0;
+    if(x == null) return 1;
+    if(y == null) return -1;
+    let r;
+    if(typeof x === "number" && typeof y === "number") r = x - y;
+    else r = String(x) < String(y) ? -1 : String(x) > String(y) ? 1 : 0;
+    return desc ? -r : r;
+  });
+}
+
+async function handle(path, opts){
+  opts = opts || {};
+  const method = (opts.method || "GET").toUpperCase();
+  const body = opts.body;
+  try{
+    /* ---------- auth ---------- */
+    if(path.indexOf("auth-with-password") >= 0){
+      const b = JSON.parse(body || "{}");
+      try{
+        const cred = await signInWithEmailAndPassword(auth, String(b.identity||"").trim(), b.password);
+        const token = await cred.user.getIdToken();
+        return {status:200, data:{token, record:{id:cred.user.uid, email:cred.user.email||b.identity}, refreshToken:"fb"}};
+      }catch(e){
+        const c = e.code || "";
+        const msg = /invalid-credential|wrong-password|user-not-found|invalid-email|invalid-login-credentials/.test(c)
+          ? "Failed to authenticate." : (e.message || c);
+        return {status:400, data:{message:msg, code:c}};
+      }
+    }
+    if(path.indexOf("auth-refresh") >= 0){
+      const u = auth.currentUser;
+      if(!u) return {status:401, data:{message:"Unauthenticated."}};
+      return {status:200, data:{token: await u.getIdToken(true), refreshToken:"fb"}};
+    }
+    if(path.indexOf("request-email-change") >= 0 || path.indexOf("confirm-email-change") >= 0){
+      return {status:400, data:{message:"not supported"}};
+    }
+    if(path.indexOf("/api/salfi/change-email") >= 0){
+      const b = JSON.parse(body || "{}");
+      const u = auth.currentUser;
+      if(!u) return {status:401, data:{message:"Unauthenticated."}};
+      try{
+        await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, b.password));
+        await updateEmail(u, String(b.newEmail||"").trim());
+        return {status:200, data:{email:u.email}};
+      }catch(e){
+        const c = e.code || "";
+        if(/wrong-password|invalid-credential|requires-recent-login/.test(c))
+          return {status:400, data:{message:"Failed to authenticate."}};
+        if(/email-already-in-use|invalid-email/.test(c))
+          return {status:400, data:{message:"email is invalid or already in use"}};
+        return {status:400, data:{message:e.message||c}};
+      }
+    }
+    if(path.indexOf("/api/collections/users/records") >= 0){
+      const u = auth.currentUser;
+      if(method === "POST"){
+        const b = JSON.parse(body || "{}");
+        try{
+          const cred = await createUserWithEmailAndPassword(auth, String(b.email||"").trim(), b.password);
+          return {status:200, data:{id:cred.user.uid, email:cred.user.email}};
+        }catch(e){
+          const c = e.code || "";
+          const msg = /email-already-in-use|invalid-email/.test(c) ? "email is invalid or already in use" : (e.message||c);
+          return {status:400, data:{message:msg, code:c}};
+        }
+      }
+      if(!u) return {status:401, data:{message:"Unauthenticated."}};
+      const b = JSON.parse(body || "{}");
+      try{
+        if(b.password){
+          await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, b.oldPassword));
+          await updatePassword(u, b.password);
+        }
+        if(b.email && String(b.email).trim() && String(b.email).trim() !== u.email){
+          if(!b.oldPassword) return {status:400, data:{message:"Failed to authenticate."}};
+          try{ await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, b.oldPassword)); }catch(e){}
+          await updateEmail(u, String(b.email).trim());
+        }
+        return {status:200, data:{id:u.uid, email:u.email}};
+      }catch(e){
+        const c = e.code || "";
+        if(/wrong-password|invalid-credential|requires-recent-login/.test(c))
+          return {status:400, data:{message:"Failed to authenticate."}};
+        if(/email-already-in-use|invalid-email/.test(c))
+          return {status:400, data:{message:"email is invalid or already in use"}};
+        if(/weak-password/.test(c))
+          return {status:400, data:{message:"password is too short"}};
+        return {status:400, data:{message:e.message||c}};
+      }
+    }
+
+    /* ---------- records ---------- */
+    const m = path.match(/^\/api\/collections\/([A-Za-z0-9_]+)\/records(?:\/([^?\/]+))?(\?.*)?$/);
+    if(!m) return {status:404, data:{message:"not found"}};
+    const coll = m[1];
+    const id = m[2] ? decodeURIComponent(m[2]) : null;
+    const params = new URLSearchParams(m[3] || "");
+
+    if(method === "GET"){
+      if(id){
+        const snap = await getDoc(doc(db, coll, id));
+        if(!snap.exists()) return {status:404, data:{message:"The requested resource wasn't found."}};
+        return {status:200, data:Object.assign({id:snap.id}, snap.data())};
+      }
+      const perPage = Math.min(Number(params.get("perPage") || 50) || 50, 300);
+      const snap = await getDocs(query(collection(db, coll), limit(300)));
+      let items = snap.docs.map(d => Object.assign({id:d.id}, d.data()));
+      items = sortList(items, params.get("sort") || "");
+      items = items.slice(0, perPage);
+      return {status:200, data:{page:1, perPage, totalItems:items.length, items}};
+    }
+
+    if(method === "DELETE"){
+      if(!id) return {status:400, data:{message:"missing id"}};
+      await deleteDoc(doc(db, coll, id));
+      return {status:204, data:{}};
+    }
+
+    /* POST / PATCH — JSON or FormData (product images) */
+    let data;
+    let existing = null;
+    if(id){
+      const snap = await getDoc(doc(db, coll, id));
+      if(!snap.exists()) return {status:404, data:{message:"The requested resource wasn't found."}};
+      existing = snap.data();
+    }
+    if(body instanceof FormData){
+      data = {};
+      const imgs = [];
+      for(const [k,v] of body.entries()){
+        if(k === "images"){ imgs.push(v); continue; }
+        if(typeof v === "string") data[k] = coerce(v);
+      }
+      if(imgs.length){
+        const oldImgs = (existing && Array.isArray(existing.images)) ? existing.images : [];
+        const out = [];
+        for(const it of imgs){
+          if(typeof it === "string"){
+            if(/^https?:\/\//.test(it)) out.push(it);
+            else {
+              const hit = oldImgs.find(u => String(u).split("/").pop() === it);
+              if(hit) out.push(hit);
+            }
+          } else {
+            out.push(await uploadImage(it));
+          }
+        }
+        data.images = out;
+      }
+    } else {
+      data = JSON.parse(body || "{}");
+    }
+
+    if(method === "POST" || !id){
+      const ref = doc(collection(db, coll));
+      const now = pbNow();
+      const rec = Object.assign({}, data, {id: ref.id, created: data.created || now, updated: now});
+      await setDoc(ref, rec);
+      return {status:200, data:rec};
+    }
+    const now = pbNow();
+    await updateDoc(doc(db, coll, id), Object.assign({}, data, {updated: now}));
+    const after = await getDoc(doc(db, coll, id));
+    return {status:200, data:Object.assign({id}, after.data() || data)};
+  }catch(e){
+    return {status: errStatus(e), data: errBody(e), error: errStatus(e)};
+  }
+}
+
+onAuthStateChanged(auth, () => {});
+window.FBAPI = {handle, auth, db};
+window.__fbResolve();
+</script>
+
+<script>
+"use strict";
+const API = location.origin;
+let T = localStorage.getItem("salfi_tok") || "";
+let UID = localStorage.getItem("salfi_uid") || "";
+let EMAIL = localStorage.getItem("salfi_email") || "";
+let DATA = {products:[],categories:[],orders:[],messages:[],coupons:[],config:null,notifications:[],reviews:[],app:null};
+let CUR_PAGE="overview", CUR_CONV=null, ORDER_FILTER="all", TIMER=null, CONFIG_ID=null, APP_ID=null;
+let REFRESH = localStorage.getItem("salfi_ref") || "";
+let FORM_DIRTY = false;      // المستخدم بيكتب في الإعدادات → ما نمسحش اللي كتبه
+let SESSION_LOST = false;    // انتهت الجلسة → نظهر شاشة الدخول مرة واحدة بس
+
+const PAGES=[
+ {id:"overview",icon:"📊",name:"نظرة عامة"},
+ {id:"products",icon:"📦",name:"المنتجات"},
+ {id:"orders",icon:"🧾",name:"الطلبات"},
+ {id:"chat",icon:"💬",name:"المحادثات"},
+ {id:"notify",icon:"🔔",name:"الإشعارات"},
+ {id:"reviews",icon:"⭐",name:"التقييمات"},
+ {id:"reports",icon:"📈",name:"التقارير"},
+ {id:"cats",icon:"🗂️",name:"الأقسام"},
+ {id:"coupons",icon:"🎟️",name:"الكوبونات"},
+ {id:"settings",icon:"⚙️",name:"الإعدادات"}
+];
+const STATUS={new:{ar:"جديد",cls:"p-new"},confirmed:{ar:"تم التأكيد",cls:"p-confirmed"},preparing:{ar:"قيد التجهيز",cls:"p-confirmed"},shipped:{ar:"تم الشحن",cls:"p-shipped"},delivered:{ar:"تم التسليم",cls:"p-delivered"},cancelled:{ar:"ملغي",cls:"p-cancelled"}};
+const PAY={cod:"الدفع عند الاستلام",transfer:"حوالة بنكية",wallet:"محفظة"};
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function money(n){return (Math.round(Number(n||0)*100)/100).toLocaleString("ar-LY",{maximumFractionDigits:2})}
+function toast(msg,cls){const t=$("toast");t.textContent=msg;t.className="toast on "+(cls||"");clearTimeout(t._h);t._h=setTimeout(()=>t.className="toast",2600)}
+function dt(ts){if(!ts)return "";const d=new Date(ts);const p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}/${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`}
+function tShort(iso){if(!iso)return "";const d=new Date(iso);if(isNaN(d))return "";const p=n=>String(n).padStart(2,"0");return `${p(d.getHours())}:${p(d.getMinutes())}`}
+function dayStart(d){const x=new Date(d);x.setHours(0,0,0,0);return x}
+
+async function api(path,opts){
+  opts=opts||{};
+  if(!window.FBAPI && window.FBREADY){ try{ await window.FBREADY; }catch(e){} }
+  if(!window.FBAPI){
+    return {status:0,data:{message:"تعذر الاتصال بالسيرفر — تحقق من الإنترنت"},error:0};
+  }
+  return window.FBAPI.handle(path,opts);
+}
+async function refreshSession(){
+  try{
+    if(!window.FBAPI) return false;
+    const u=window.FBAPI.auth.currentUser;
+    if(!u) return false;
+    await u.getIdToken(true);
+    return true;
+  }catch(e){ return false; }
+}
+function showRelogin(){
+  if(SESSION_LOST) return;
+  SESSION_LOST=true;
+  clearInterval(TIMER);
+  localStorage.removeItem("salfi_tok"); localStorage.removeItem("salfi_ref");
+  $("app").style.display="none";
+  $("login").style.display="flex";
+  if($("l_email") && EMAIL) $("l_email").value=EMAIL;
+  toast("انتهت الجلسة — سجّل الدخول من جديد","bad");
+}
+function apiErr(d,fallback){
+  const m=String((d&&(d.message||(d.data&&d.data.email&&d.data.email.message)))||"");
+  if(/email is invalid or already in use/i.test(m)) return "البريد غير صحيح أو مستخدم بالفعل";
+  if(/failed to authenticate|invalid credentials/i.test(m)) return "كلمة المرور الحالية غير صحيحة";
+  if(/validation_values_mismatch/i.test(m)) return "القيمة غير مطابقة — راجع البيانات";
+  if(/request entity too large|too large/i.test(m)) return "الملف أكبر من المسموح — صوّر صورة أصغر";
+  if(/failed to update record/i.test(m)) return "السيرفر رفض التحديث — حاول مرة أخرى";
+  if(/requested resource wasn't found|not found/i.test(m)) return "السجل غير موجود على السيرفر — أعد تحميل اللوحة ثم حاول";
+  return m || fallback || "حصل خطأ غير متوقع";
+}
+function fileUrl(rec,name){ const s=String(name==null?"":name); if(/^https?:\/\//i.test(s)||/^data:|^blob:/i.test(s)) return s; return `${API}/api/files/${rec.collectionId}/${rec.id}/${s}` }
+
+/**
+ * حفظ سجل مع إصلاح ذاتي: لو المعرّف المحفوظ عند اللوحة قديم أو محذوف (404)،
+ * نقرأ أحدث سجل من السيرفر ونعيد المحاولة، أو ننشئ سجلًا جديدًا لو ما فيه ولا سجل.
+ */
+async function saveRecord(coll, id, body){
+  const json=JSON.stringify(body);
+  let r = id ? await api(`/api/collections/${coll}/records/${id}`,{method:"PATCH",body:json})
+             : await api(`/api/collections/${coll}/records`,{method:"POST",body:json});
+  if(r.status===404 && id){
+    const fresh=await api(`/api/collections/${coll}/records?perPage=1&sort=-updated`);
+    const rec=((fresh.data&&fresh.data.items)||[])[0]||null;
+    if(rec&&rec.id){
+      r=await api(`/api/collections/${coll}/records/${rec.id}`,{method:"PATCH",body:json});
+      return {r, id: rec.id};
+    }
+    r=await api(`/api/collections/${coll}/records`,{method:"POST",body:json});
+    return {r, id: (r.data&&r.data.id)||null};
+  }
+  return {r, id: (r.status<400 && r.data && r.data.id) ? r.data.id : (r.status<400? id : null)};
+}
+
+/* ---------------- auth ---------------- */
+function switchTab(t){
+  $("tabLogin").classList.toggle("on",t==="login");
+  $("tabSetup").classList.toggle("on",t==="setup");
+  $("formLogin").style.display=t==="login"?"block":"none";
+  $("formSetup").style.display=t==="setup"?"block":"none";
+}
+async function doLogin(){
+  const email=$("l_email").value.trim(), pw=$("l_pw").value;
+  if(!email||!pw) return toast("اكتب البريد وكلمة المرور","bad");
+  const r=await api("/api/collections/users/auth-with-password",{method:"POST",body:JSON.stringify({identity:email,password:pw})});
+  if(r.data&&r.data.token){
+    T=r.data.token; UID=r.data.record.id; EMAIL=r.data.record.email||email;
+    REFRESH=r.data.refreshToken||""; SESSION_LOST=false;
+    localStorage.setItem("salfi_tok",T); localStorage.setItem("salfi_uid",UID); localStorage.setItem("salfi_email",EMAIL);
+    localStorage.setItem("salfi_ref",REFRESH);
+    boot();
+  } else {
+    const st=r.status||0;
+    if(st===0) toast("تعذر الاتصال بالسيرفر — تحقق من الإنترنت","bad");
+    else if(st>=500) toast("السيرفر مشغول الآن — حاول بعد لحظات","bad");
+    else toast("البريد أو كلمة المرور غير صحيحة","bad");
+  }
+}
+async function doSetup(){
+  const email=$("s_email").value.trim(), p1=$("s_pw1").value, p2=$("s_pw2").value;
+  if(!email||!p1) return toast("أكمل البيانات","bad");
+  if(p1.length<8) return toast("كلمة المرور 8 أحرف على الأقل","bad");
+  if(p1!==p2) return toast("كلمتا المرور غير متطابقتين","bad");
+  const s=await api("/api/collections/users/records",{method:"POST",body:JSON.stringify({email,password:p1,passwordConfirm:p1})});
+  if(s.status>=400){ return toast("تعذر إنشاء الحساب: "+((s.data&&s.data.message)||""),"bad"); }
+  const uid=s.data.id;
+  const a=await api("/api/collections/users/auth-with-password",{method:"POST",body:JSON.stringify({identity:email,password:p1})});
+  if(!a.data.token) return toast("تعذر الدخول","bad");
+  T=a.data.token; UID=uid; EMAIL=email;
+  localStorage.setItem("salfi_tok",T); localStorage.setItem("salfi_uid",UID); localStorage.setItem("salfi_email",EMAIL);
+  await seedDefaults();
+  boot();
+}
+function logout(){ localStorage.removeItem("salfi_tok"); localStorage.removeItem("salfi_uid"); localStorage.removeItem("salfi_email"); location.reload(); }
+
+/* ---------------- seed ---------------- */
+async function seedDefaults(){
+  const cfg=await api("/api/collections/config/records?perPage=1&sort=-updated");
+  if(!cfg.data.items||!cfg.data.items.length){
+    await api("/api/collections/config/records",{method:"POST",body:JSON.stringify({
+      store_ar:"سلفي",store_en:"Salfi",tagline_ar:"للهواتف والاكسسوارات",tagline_en:"Phones & Accessories",
+      whatsapp:"218944138868",phone:"0944138868",address_ar:"طرابلس — ليبيا",address_en:"Tripoli — Libya",
+      currency_ar:"د.ل",currency_en:"LYD",announcement_ar:"توصيل لكل ليبيا · الدفع عند الاستلام متاح",
+      announcement_en:"Delivery all over Libya · Cash on delivery available",
+      about_ar:"سلفي متجر متخصص في الهواتف الذكية والإكسسوارات الأصلية، بأسعار منافسة وضمان على كل الأجهزة.",
+      about_en:"Salfi is a specialized store for smartphones and original accessories.",
+      transfer_info_ar:"الحوالة على: مصرف الجمهورية — سلفي — رقم الحساب 1234567890. بعد التحويل ارفع صورة الإيصال.",
+      transfer_info_en:"Bank transfer to: Salfi — account 1234567890.",
+      free_ship_over:0,cod:true,transfer:true,
+      zones:[{id:"z1",name_ar:"طرابلس",name_en:"Tripoli",price:10},{id:"z2",name_ar:"بنغازي",name_en:"Benghazi",price:25},
+             {id:"z3",name_ar:"مصراتة",name_en:"Misrata",price:20},{id:"z4",name_ar:"الزاوية",name_en:"Zawiya",price:15},
+             {id:"z5",name_ar:"سبها",name_en:"Sabha",price:35}],
+      banners:[],instagram:"",facebook:"",tiktok:""})});
+  }
+  const cat=await api("/api/collections/categories/records?perPage=1");
+  if(!cat.data.items||!cat.data.items.length){
+    const cs=[["هواتف ذكية","Smartphones",1],["سماعات","Headphones",2],["ساعات ذكية","Smartwatches",3],
+              ["شواحن وكوابل","Chargers & Cables",4],["بطاريات متنقلة","Power Banks",5],["أغطية وحمايات","Cases & Protection",6]];
+    for(const c of cs){ await api("/api/collections/categories/records",{method:"POST",body:JSON.stringify({name_ar:c[0],name_en:c[1],sort:c[2]})}); }
+  }
+  const cp=await api("/api/collections/coupons/records?perPage=1");
+  if(!cp.data.items||!cp.data.items.length){
+    await api("/api/collections/coupons/records",{method:"POST",body:JSON.stringify({code:"SALFI10",type:"percent",value:10,min_total:200,active:true})});
+  }
+  const ap=await api("/api/collections/app_settings/records?perPage=1&sort=-updated");
+  if(!ap.data.items||!ap.data.items.length){
+    await api("/api/collections/app_settings/records",{method:"POST",body:JSON.stringify({panel_lock:true,auto_reply:"",work_from:"22:00",work_to:"09:00",low_stock:3,notify_sound:true})});
+  }
+}
+
+/* ---------------- nav ---------------- */
+function buildNav(){
+  $("sideNav").innerHTML=PAGES.map(p=>`<button class="nav ${p.id===CUR_PAGE?"on":""}" onclick="go('${p.id}')"><i>${p.icon}</i>${p.name}<span class="badge" id="bg-${p.id}" style="display:none"></span></button>`).join("")
+   +`<div class="sep"></div><div class="mini" style="padding:0 12px">رابط اللوحة:<br><a href="/" target="_blank">${location.host}</a></div>`;
+  const main=["overview","orders","chat","products"];
+  $("bottomNav").innerHTML=main.map(id=>{
+    const p=PAGES.find(x=>x.id===id);
+    return `<button class="${p.id===CUR_PAGE?"on":""}" onclick="go('${p.id}')"><i>${p.icon}</i>${p.name}<span class="bnav-badge" id="bn-${p.id}" style="display:none"></span></button>`;
+  }).join("")+`<button onclick="openMore()"><i>☰</i>المزيد</button>`;
+}
+function openMore(){
+  $("mTitle").firstChild.textContent="كل الصفحات";
+  $("mBody").innerHTML=`<div class="moregrid">${PAGES.map(p=>`<button onclick="closeModal();go('${p.id}')"><i>${p.icon}</i>${p.name}</button>`).join("")}</div>`;
+  openModal();
+}
+function go(id){
+  CUR_PAGE=id;
+  document.querySelectorAll(".page").forEach(e=>e.classList.remove("on"));
+  const el=$("pg-"+id); if(el) el.classList.add("on");
+  buildNav(); window.scrollTo({top:0,behavior:"smooth"});
+  if(id==="chat") renderConvs();
+}
+
+/* ---------------- load ---------------- */
+async function loadAll(){
+  const [pr,ca,or,ms,cp,cf,nf,rv,ap]=await Promise.all([
+    api("/api/collections/products/records?perPage=200&sort=-created"),
+    api("/api/collections/categories/records?perPage=100&sort=sort"),
+    api("/api/collections/orders/records?perPage=200&sort=-created"),
+    api("/api/collections/messages/records?perPage=300&sort=created"),
+    api("/api/collections/coupons/records?perPage=100"),
+    api("/api/collections/config/records?perPage=1&sort=-updated"),
+    api("/api/collections/notifications/records?perPage=100&sort=-created"),
+    api("/api/collections/reviews/records?perPage=200&sort=-created"),
+    api("/api/collections/app_settings/records?perPage=1&sort=-updated")
+  ]);
+  if(pr.error===401||pr.error===403){ showRelogin(); return; }
+  DATA.products=pr.data.items||[]; DATA.categories=ca.data.items||[]; DATA.orders=or.data.items||[];
+  DATA.messages=ms.data.items||[]; DATA.coupons=cp.data.items||[];
+  if(cf.status<400){
+    const cfgRec=((cf.data&&cf.data.items)||[])[0]||null;
+    if(cfgRec){ DATA.config=cfgRec; CONFIG_ID=cfgRec.id; }
+  }
+  DATA.notifications=nf.data.items||[];
+  DATA.reviews=rv.data.items||[];
+  if(ap.status<400){
+    const appRec=((ap.data&&ap.data.items)||[])[0]||null;
+    if(appRec){ DATA.app=appRec; APP_ID=appRec.id; }
+  }
+  renderAll();
+}
+async function boot(){
+  $("login").style.display="none"; $("app").style.display="block"; buildNav();
+  await loadAll();
+  clearInterval(TIMER); TIMER=setInterval(()=>{loadAll().catch(()=>{}); autoReplyTick();},5000);
+}
+
+function renderAll(){
+  renderStats(); renderRecentOrders(); renderRecentChats(); renderProducts(); renderOrders();
+  renderCats(); renderCoupons(); fillSettings(); renderConvs(); if(CUR_CONV) paintThread();
+  renderNotifications(); renderReviews(); renderReports(); fillUserSelect();
+  const unread=convs().reduce((a,c)=>a+c.unread,0);
+  ["bg-chat","bn-chat"].forEach(id=>{const b=$(id); if(b){b.style.display=unread?"inline-block":"none"; b.textContent=unread;}});
+  const nNew=DATA.orders.filter(o=>o.status==="new").length;
+  ["bg-orders","bn-orders"].forEach(id=>{const b=$(id); if(b){b.style.display=nNew?"inline-block":"none"; b.textContent=nNew;}});
+  const pend=DATA.reviews.filter(r=>!r.approved).length;
+  const b3=$("bg-reviews"); if(b3){b3.style.display=pend?"inline-block":"none"; b3.textContent=pend;}
+}
+
+/* ---------------- overview ---------------- */
+function lowStockLimit(){ return Number((DATA.app&&DATA.app.low_stock)||0); }
+function renderStats(){
+  const t=dayStart(new Date());
+  const today=DATA.orders.filter(o=>new Date(o.created)>=t);
+  const tRev=today.reduce((a,o)=>a+Number(o.total||0),0);
+  const unread=convs().reduce((a,c)=>a+c.unread,0);
+  $("todayLbl").textContent=t.toLocaleDateString("ar-LY");
+  $("stats").innerHTML=`
+   <div class="stat"><div class="k">طلبات اليوم</div><div class="v">${today.length}</div></div>
+   <div class="stat"><div class="k">مبيعات اليوم</div><div class="v">${money(tRev)} <small>د.ل</small></div></div>
+   <div class="stat"><div class="k">إجمالي الطلبات</div><div class="v">${DATA.orders.length}</div></div>
+   <div class="stat"><div class="k">رسائل غير مقروءة</div><div class="v" style="${unread?'color:var(--bad)':''}">${unread}</div></div>`;
+  const lim=lowStockLimit();
+  const low=lim>0?DATA.products.filter(p=>Number(p.stock||0)<=lim):[];
+  $("lowStockBox").innerHTML=low.length?`<div class="card" style="margin-top:12px;border-color:rgba(255,93,108,.4)">
+    <b style="color:var(--bad)">⚠️ منتجات الكمية بتخلص</b>
+    <div class="mini" style="margin-top:8px">${low.map(p=>`${esc(p.name_ar)} (${Number(p.stock||0)})`).join(" · ")}</div></div>`:"";
+}
+function orderRow(o){
+  const st=STATUS[o.status]||STATUS.new;
+  return `<div class="item" onclick="openOrder('${o.id}')" style="cursor:pointer">
+   <div class="av">🧾</div>
+   <div class="t"><b>${esc(o.code||"—")} — ${esc(o.cust_name||"عميل")}</b>
+   <span>${esc(o.phone||"")} · ${esc(o.city||"")} · ${dt(o.created)}</span></div>
+   <div style="text-align:left"><div class="price">${money(o.total)} د.ل</div><span class="pill ${st.cls}">${st.ar}</span></div></div>`;
+}
+function renderRecentOrders(){
+  const os=DATA.orders.slice().sort((a,b)=>new Date(b.created)-new Date(a.created)).slice(0,4);
+  $("recentOrders").innerHTML=os.length?os.map(orderRow).join(""):`<div class="empty"><div class="big">🧾</div>لا توجد طلبات حتى الآن</div>`;
+}
+function renderRecentChats(){
+  const cs=convs().filter(c=>c.unread>0).slice(0,4);
+  $("recentChats").innerHTML=cs.length?cs.map(c=>`<div class="item" onclick="go('chat');selectConv('${c.uid}')" style="cursor:pointer">
+   <div class="av">${esc((c.name||"ع")[0])}</div><div class="t"><b>${esc(c.name)}</b><span>${esc(c.last.body||"📷 صورة")}</span></div>
+   <span class="badge">${c.unread}</span></div>`).join(""):`<div class="empty"><div class="big">💬</div>لا توجد رسائل جديدة</div>`;
+}
+
+/* ---------------- products ---------------- */
+function catName(id){const c=DATA.categories.find(x=>x.id===id);return c?c.name_ar:"—"}
+function prodImg(p){ return (p.images&&p.images.length)?fileUrl(p,p.images[0]):"" }
+function renderProducts(){
+  const q=($("prodSearch").value||"").toLowerCase();
+  let list=DATA.products.slice();
+  if(q) list=list.filter(p=>(p.name_ar||"").toLowerCase().includes(q)||(p.name_en||"").toLowerCase().includes(q));
+  $("prodCount").textContent=`(${list.length})`;
+  if(!list.length){$("prodList").innerHTML=`<div class="empty"><div class="big">📦</div>لا توجد منتجات — اضغط «منتج جديد»</div>`;return;}
+  $("prodList").innerHTML=list.map(p=>{
+    const cat=DATA.categories.find(c=>c.id===(p.category||""))||{};
+    return `<div class="item">
+     ${prodImg(p)?`<img src="${esc(prodImg(p))}" loading="lazy">`:`<img style="display:grid;place-items:center;font-size:22px">📱`}
+     <div class="t"><b>${esc(p.name_ar)} ${p.active?"":`<span class="pill p-cancelled">مخفي</span>`}</b>
+     <span>${esc(cat.name_ar||"—")} · المخزون: ${Number(p.stock||0)} ${p.featured?"· ⭐ مميّز":""}</span>
+     <div class="price" style="margin-top:3px">${money(p.price)} د.ل ${Number(p.old_price||0)>0?`<s style="color:var(--mut);font-size:12px">${money(p.old_price)}</s>`:""}</div></div>
+     <div style="display:flex;flex-direction:column;gap:6px">
+      <button class="btn ghost sm" onclick="openProduct('${p.id}')">تعديل</button>
+      <button class="btn danger sm" onclick="delProduct('${p.id}')">حذف</button></div></div>`;}).join("");
+}
+let PROD_FILES=[],PROD_KEEP=[],PROD_REC=null;
+function openProduct(id){
+  const p=id?DATA.products.find(x=>x.id===id):{images:[]};
+  PROD_FILES=[]; PROD_KEEP=(p.images||[]).slice(); PROD_REC=id?p:null;
+  $("mTitle").firstChild.textContent=id?"تعديل منتج":"منتج جديد";
+  $("mBody").innerHTML=`
+   <div class="f"><label>اسم المنتج (عربي)</label><input id="p_ar" value="${esc(p.name_ar||"")}"></div>
+   <div class="f"><label>Product name (English)</label><input id="p_en" value="${esc(p.name_en||"")}"></div>
+   <div class="f"><label>صور المنتج</label>
+     <div class="row" style="gap:8px;flex-wrap:wrap">
+       <label class="filebtn" for="p_files">🖼️ من المعرض</label>
+       <label class="filebtn" for="p_cam">📷 التقط صورة</label>
+     </div>
+     <input id="p_files" type="file" accept="image/*" multiple style="display:none" onchange="pickImgs(this)">
+     <input id="p_cam" type="file" accept="image/*" capture="environment" style="display:none" onchange="pickImgs(this)">
+     <div class="preview" id="p_prev"></div>
+     <div class="mini" style="margin-top:6px">تُصغَّر الصور تلقائياً قبل الرفع لكي تُرفع بسرعة وتعمل على جميع الأجهزة.</div></div>
+   <div class="two"><div class="f"><label>السعر (د.ل)</label><input id="p_price" type="number" step="0.5" value="${Number(p.price||0)}"></div>
+     <div class="f"><label>السعر قبل الخصم</label><input id="p_old" type="number" step="0.5" value="${Number(p.old_price||0)}"></div></div>
+   <div class="two"><div class="f"><label>القسم</label><select id="p_cat">
+     <option value="">— بدون —</option>${DATA.categories.map(c=>`<option value="${c.id}" ${c.id===p.category?"selected":""}>${esc(c.name_ar)}</option>`).join("")}</select></div>
+     <div class="f"><label>المخزون</label><input id="p_stock" type="number" value="${Number(p.stock||0)}"></div></div>
+   <div class="f"><label>الوصف (عربي)</label><textarea id="p_desc" rows="3">${esc(p.desc_ar||"")}</textarea></div>
+   <div class="f"><label>Description (English)</label><textarea id="p_desc_en" rows="2">${esc(p.desc_en||"")}</textarea></div>
+   <div class="row" style="gap:18px;margin:6px 0 14px">
+     <label style="display:flex;gap:7px;align-items:center"><input type="checkbox" id="p_feat" style="width:auto" ${p.featured?"checked":""}> ⭐ مميّز</label>
+     <label style="display:flex;gap:7px;align-items:center"><input type="checkbox" id="p_act" style="width:auto" ${p.active!==false?"checked":""}> ظاهر</label>
+   </div>
+   <div style="position:sticky;bottom:-20px;padding:10px 0 0;background:linear-gradient(180deg,rgba(15,24,48,0),#0f1830 35%)">
+     <button class="btn full" onclick="saveProduct('${id||""}')">حفظ المنتج</button>
+   </div>`;
+  paintPrev(); openModal();
+}
+function paintPrev(){
+  const base = PROD_REC ? {collectionId:PROD_REC.collectionId,id:PROD_REC.id} : null;
+  $("p_prev").innerHTML=PROD_KEEP.map((n,i)=>`<div><img src="${base?esc(fileUrl(base,n)):""}"><button onclick="PROD_KEEP.splice(${i},1);paintPrev()">✕</button></div>`).join("")
+   +PROD_FILES.map((f,i)=>`<div><img src="${URL.createObjectURL(f)}"><button onclick="PROD_FILES.splice(${i},1);paintPrev()">✕</button></div>`).join("");
+}
+function pickImgs(inp){ PROD_FILES=PROD_FILES.concat([...inp.files]); inp.value=""; paintPrev(); }
+
+/** صغّر الصورة وحوّلها JPG قبل الرفع — بيحل مشكلة HEIC والصور الكبيرة */
+async function compressImage(file,max,quality){
+  max=max||1280; quality=quality||0.85;
+  try{
+    if(!file.type || !file.type.startsWith("image/")) return file;
+    const bmp=await createImageBitmap(file).catch(()=>null);
+    if(!bmp) return file;
+    let w=bmp.width,h=bmp.height;
+    const sc=Math.min(1,max/Math.max(w,h));
+    w=Math.max(1,Math.round(w*sc)); h=Math.max(1,Math.round(h*sc));
+    const cv=document.createElement("canvas"); cv.width=w; cv.height=h;
+    cv.getContext("2d").drawImage(bmp,0,0,w,h);
+    const blob=await new Promise(res=>cv.toBlob(res,"image/jpeg",quality));
+    if(!blob) return file;
+    const nm=(file.name||"image").replace(/\.[^.]+$/,"")+".jpg";
+    return new File([blob],nm,{type:"image/jpeg"});
+  }catch(e){ return file; }
+}
+async function saveProduct(id){
+  const name=$("p_ar").value.trim();
+  if(!name) return toast("اكتب اسم المنتج","bad");
+  const btn=document.querySelector("#mBody .btn.full");
+  const label = id? "حفظ التعديلات" : "حفظ المنتج";
+  if(btn){ btn.disabled=true; btn.textContent = PROD_FILES.length? "جار رفع الصور…" : "جار الحفظ…"; }
+  try{
+    const fd=new FormData();
+    fd.append("name_ar",name);
+    fd.append("name_en",$("p_en").value);
+    fd.append("desc_ar",$("p_desc").value);
+    fd.append("desc_en",$("p_desc_en").value);
+    fd.append("price",String(Number($("p_price").value||0)));
+    fd.append("old_price",String(Number($("p_old").value||0)));
+    fd.append("stock",String(Number($("p_stock").value||0)));
+    if($("p_cat").value) fd.append("category",$("p_cat").value);
+    fd.append("featured",$("p_feat").checked?"true":"false");
+    fd.append("active",$("p_act").checked?"true":"false");
+    PROD_KEEP.forEach(n=>fd.append("images",n));
+    const files=PROD_FILES.slice(0,Math.max(0,8-PROD_KEEP.length));
+    for(const f of files){ const c=await compressImage(f); fd.append("images",c,c.name); }
+    if(btn) btn.textContent="جار الحفظ…";
+    const path=id?`/api/collections/products/records/${id}`:"/api/collections/products/records";
+    const r=await api(path,{method:id?"PATCH":"POST",body:fd,timeout:120000});
+    if(r.status>=200 && r.status<400){
+      closeModal(); toast(id?"تم حفظ التعديلات ✅":"تم إضافة المنتج ✅","ok");
+      FORM_DIRTY=false; loadAll();
+    } else {
+      let fieldMsg="";
+      try{
+        const d=r.data&&r.data.data;
+        if(d&&typeof d==="object") fieldMsg=Object.keys(d).map(k=>String((d[k]&&d[k].message)||"")).filter(Boolean).join(" · ");
+      }catch(e){}
+      const msg = (r.status===401) ? "انتهت الجلسة — سجّل الدخول من جديد ثم أعد المحاولة"
+                : (r.status===0) ? ((r.data&&r.data.message)||"تعذر الاتصال بالسيرفر — تحقق من الإنترنت")
+                : (r.status===413) ? "الصور كبيرة — اختر صورة أصغر"
+                : (r.status===404) ? "المنتج غير موجود على السيرفر — أعد فتح اللوحة"
+                : (fieldMsg || apiErr(r.data,"تعذر الحفظ"));
+      toast(msg,"bad");
+      if(btn){ btn.disabled=false; btn.textContent=label; }
+    }
+  }catch(e){
+    toast("تعذر الحفظ — حاول مرة أخرى","bad");
+    if(btn){ btn.disabled=false; btn.textContent=label; }
+  }
+}
+async function delProduct(id){
+  if(!confirm("هل تريد حذف هذا المنتج نهائياً؟")) return;
+  await api("/api/collections/products/records/"+id,{method:"DELETE"});
+  toast("تم الحذف","ok"); loadAll();
+}
+
+/* -------- CSV (Excel) -------- */
+function csvCell(v){ const s=String(v==null?"":v); return /[",\n]/.test(s)? '"'+s.replace(/"/g,'""')+'"' : s; }
+function exportCsv(){
+  const head=["name_ar","name_en","desc_ar","desc_en","price","old_price","category","stock","featured","active"];
+  const rows=[head.join(",")];
+  DATA.products.forEach(p=>{
+    rows.push([p.name_ar,p.name_en,p.desc_ar,p.desc_en,p.price,p.old_price,catName(p.category),p.stock,p.featured?1:0,p.active?1:0].map(csvCell).join(","));
+  });
+  const blob=new Blob(["\uFEFF"+rows.join("\n")],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download="salfi-products.csv"; a.click();
+  toast("تم تصدير المنتجات ✅","ok");
+}
+function parseCsv(text){
+  const rows=[]; let row=[],cur="",q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){cur+='"';i++;} else q=false; } else cur+=c; }
+    else if(c==='"') q=true;
+    else if(c===","){ row.push(cur); cur=""; }
+    else if(c==="\n"||c==="\r"){ if(cur!==""||row.length){row.push(cur);rows.push(row);row=[];cur="";} }
+    else cur+=c;
+  }
+  if(cur!==""||row.length){row.push(cur);rows.push(row);}
+  return rows.filter(r=>r.some(x=>String(x).trim()!==""));
+}
+async function importCsv(inp){
+  const f=inp.files&&inp.files[0]; if(!f) return;
+  const text=await f.text();
+  const rows=parseCsv(text);
+  if(rows.length<2) return toast("الملف فارغ","bad");
+  const head=rows[0].map(h=>h.trim().toLowerCase().replace(/^\uFEFF/,""));
+  const idx=n=>head.indexOf(n);
+  const catMap={}; DATA.categories.forEach(c=>{catMap[c.name_ar]=c.id;catMap[(c.name_en||"").toLowerCase()]=c.id;});
+  let added=0,updated=0;
+  toast("جار الاستيراد…");
+  for(let i=1;i<rows.length;i++){
+    const r=rows[i];
+    const get=n=>{const k=idx(n);return k>=0?(r[k]||"").trim():"";};
+    const name=get("name_ar"); if(!name) continue;
+    const body={name_ar:name,name_en:get("name_en"),desc_ar:get("desc_ar"),desc_en:get("desc_en"),
+      price:Number(get("price")||0),old_price:Number(get("old_price")||0),stock:Number(get("stock")||0),
+      featured:get("featured")==="1",active:get("active")!=="0"};
+    const cn=get("category"); if(cn) body.category=catMap[cn]||catMap[cn.toLowerCase()]||"";
+    const ex=DATA.products.find(p=>p.name_ar===name);
+    if(ex){ await api("/api/collections/products/records/"+ex.id,{method:"PATCH",body:JSON.stringify(body)}); updated++; }
+    else { await api("/api/collections/products/records",{method:"POST",body:JSON.stringify(body)}); added++; }
+  }
+  inp.value="";
+  toast(`تم: ${added} جديد · ${updated} محدّث`,"ok");
+  loadAll();
+}
+
+/* ---------------- orders ---------------- */
+function renderOrders(){
+  const counts={all:DATA.orders.length};
+  ["new","confirmed","shipped","delivered","cancelled"].forEach(s=>counts[s]=DATA.orders.filter(o=>o.status===s).length);
+  $("orderSeg").innerHTML=[["all","الكل"],["new","جديد"],["confirmed","مؤكد"],["shipped","مشحون"],["delivered","مسلّم"],["cancelled","ملغي"]]
+    .map(([k,n])=>`<button class="${ORDER_FILTER===k?"on":""}" onclick="ORDER_FILTER='${k}';renderOrders()">${n} (${counts[k]||0})</button>`).join("");
+  let list=DATA.orders.slice();
+  if(ORDER_FILTER!=="all") list=list.filter(o=>o.status===ORDER_FILTER);
+  $("orderList").innerHTML=list.length?list.map(orderRow).join(""):`<div class="empty"><div class="big">🧾</div>لا توجد طلبات هنا</div>`;
+}
+/* فحص سلامة سعر الطلب: نعيد حسابه من أسعار المنتجات الحقيقية */
+function orderCheck(o){
+  const items = Array.isArray(o.items) ? o.items : [];
+  let sub = 0, missing = false;
+  items.forEach(it=>{
+    const p = (DATA.products||[]).find(x=>x.id===it.pid);
+    if(!p){ missing = true; return; }
+    sub += Number(p.price||0) * Number(it.qty||0);
+  });
+  const disc = Number(o.discount||0);
+  const ship = Number(o.shipping||0);
+  const expected = Math.max(0, sub - disc + ship);
+  const actual = Number(o.total||0);
+  const bad = !missing && Math.abs(expected - actual) > 0.5;
+  return {bad, missing, expected, actual};
+}
+function openOrder(id){
+  const o=DATA.orders.find(x=>x.id===id); if(!o)return;
+  const items=(o.items||[]).map(it=>`<div class="item" style="padding:8px">
+    ${it.image?`<img src="${esc(String(it.image).startsWith('http')?it.image:API+it.image)}" style="width:44px;height:44px;flex:0 0 44px">`:""}
+    <div class="t"><b style="font-size:13px">${esc(it.name_ar||"")}</b><span>${it.qty} × ${money(it.price)} د.ل</span></div>
+    <div class="price">${money(Number(it.qty)*Number(it.price))}</div></div>`).join("");
+  $("mTitle").firstChild.textContent="طلب "+(o.code||"");
+  $("mBody").innerHTML=`
+   <div class="card" style="padding:12px;margin-bottom:12px">
+    <div class="row"><b>${esc(o.cust_name||"")}</b><div class="spacer"></div>
+     <span class="pill ${(STATUS[o.status]||STATUS.new).cls}">${(STATUS[o.status]||STATUS.new).ar}</span></div>
+    <div class="mini" style="margin-top:6px">📞 ${esc(o.phone||"")}<br>📍 ${esc(o.city||"")} — ${esc(o.address||"")}<br>
+     💳 ${PAY[o.payment]||esc(o.payment||"")} · 🕐 ${dt(o.created)}</div>
+    ${o.note?`<div class="mini" style="margin-top:6px">📝 ${esc(o.note)}</div>`:""}</div>
+   <div style="margin-bottom:12px">${items}</div>
+   ${(()=>{const c=orderCheck(o);return c.bad?`<div class="card" style="padding:12px;margin-bottom:12px;border:1px solid #e0574a;background:rgba(224,87,74,.12)">
+     <div style="color:#ff8b80;font-weight:700;font-size:13px">⚠️ سعر غير مطابق</div>
+     <div class="mini" style="margin-top:6px">المحفوظ: <b>${money(c.actual)}</b> د.ل — الصحيح: <b>${money(c.expected)}</b> د.ل<br>هذا الطلب أُرسل بسعر معدَّل من العميل. لا تعتمده قبل المراجعة.</div></div>`:""})()}
+   <div class="card" style="padding:12px;margin-bottom:12px">
+    <div class="row"><span>المجموع</span><div class="spacer"></div><b>${money(o.subtotal)} د.ل</b></div>
+    <div class="row" style="margin-top:6px"><span>الخصم</span><div class="spacer"></div><b>− ${money(o.discount)} د.ل</b></div>
+    <div class="row" style="margin-top:6px"><span>الشحن</span><div class="spacer"></div><b>${money(o.shipping)} د.ل</b></div>
+    <div class="sep" style="margin:10px 0"></div>
+    <div class="row"><b style="font-size:17px">الإجمالي</b><div class="spacer"></div><b class="price" style="font-size:19px">${money(o.total)} د.ل</b></div></div>
+   ${o.receipt?`<div class="f"><label>صورة الإيصال</label><img src="${esc(fileUrl(o,o.receipt))}" style="width:100%;border-radius:12px;border:1px solid var(--line)"></div>`:""}
+   <div class="f"><label>تغيير الحالة</label><select id="o_status">
+     ${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${o.status===k?"selected":""}>${v.ar}</option>`).join("")}</select></div>
+   <div class="row" style="gap:8px;flex-wrap:wrap">
+    <button class="btn full" onclick="setStatus('${o.id}')">تحديث الحالة</button>
+    <a class="btn ghost" href="tel:${esc(String(o.phone||"").replace(/[^0-9+]/g,""))}">📞 اتصال</a>
+    <button class="btn ghost" onclick="closeModal();go('chat');selectConv('${esc(o.user||"")}')">💬 المحادثة</button></div>`;
+  openModal();
+}
+async function setStatus(id){
+  const o = DATA.orders.find(x=>x.id===id);
+  const next = $("o_status").value;
+  const r = await api("/api/collections/orders/records/"+id,{method:"PATCH",body:JSON.stringify({status:next})});
+  if(r.status>=400){ toast("خطأ","bad"); return; }
+  // تأكيد الطلب لأول مرة ← نخصم الكمية من المخزون
+  if(o && next==="confirmed" && o.status!=="confirmed" && o.status!=="shipped" && o.status!=="delivered"){
+    const items = Array.isArray(o.items) ? o.items : [];
+    for(const it of items){
+      const p = (DATA.products||[]).find(x=>x.id===it.pid);
+      if(!p) continue;
+      const left = Math.max(0, Number(p.stock||0) - Number(it.qty||0));
+      await api("/api/collections/products/records/"+p.id,{method:"PATCH",body:JSON.stringify({stock:left})});
+    }
+    toast("تم التأكيد وخصم المخزون ✅","ok");
+  } else {
+    toast("تم التحديث ✅","ok");
+  }
+  closeModal(); loadAll();
+}
+
+/* ---------------- chat ---------------- */
+function convs(){
+  const map={};
+  DATA.messages.forEach(m=>{
+    const uid=m.user||("dev_"+m.id);
+    if(!map[uid]) map[uid]={uid,name:m.cust_name||"عميل",last:m,unread:0,msgs:[]};
+    map[uid].msgs.push(m);
+    if(new Date(m.created)>=new Date(map[uid].last.created)) { map[uid].last=m; map[uid].name=m.cust_name||map[uid].name; }
+    if(m.sender==="customer"&&!m.seen) map[uid].unread++;
+  });
+  return Object.values(map).sort((a,b)=>new Date(b.last.created)-new Date(a.last.created));
+}
+function renderConvs(){
+  const list=convs();
+  if(!list.length){ $("convList").innerHTML=`<div class="empty"><div class="big">💬</div>لا توجد محادثات</div>`; return; }
+  $("convList").innerHTML=list.map(c=>`<div class="conv ${CUR_CONV===c.uid?"on":""}" onclick="selectConv('${c.uid}')">
+    <div class="av">${esc((c.name||"ع")[0])}</div>
+    <div class="t"><b>${esc(c.name)}</b><span>${esc(c.last.body||"📷 صورة")}</span></div>
+    ${c.unread?`<span class="badge">${c.unread}</span>`:""}</div>`).join("");
+}
+async function selectConv(uid){
+  CUR_CONV=uid; renderConvs(); paintThread();
+  const c=convs().find(x=>x.uid===uid); if(!c) return;
+  for(const m of c.msgs){ if(m.sender==="customer"&&!m.seen) await api("/api/collections/messages/records/"+m.id,{method:"PATCH",body:JSON.stringify({seen:true})}); }
+}
+function paintThread(){
+  if(!CUR_CONV){ $("thread").innerHTML=`<div class="empty" style="margin:auto"><div class="big">💬</div>اختر محادثة</div>`; return; }
+  const c=convs().find(x=>x.uid===CUR_CONV);
+  if(!c){ $("thread").innerHTML=`<div class="empty" style="margin:auto">—</div>`; return; }
+  const msgs=c.msgs.slice().sort((a,b)=>new Date(a.created)-new Date(b.created));
+  $("thread").innerHTML=`
+   <div class="sendrow" style="border-top:0;border-bottom:1px solid var(--line)">
+     <div class="av">${esc((c.name||"ع")[0])}</div>
+     <div style="flex:1"><b>${esc(c.name)}</b><div class="mini">${msgs.length} رسالة</div></div>
+     <button class="btn ghost sm" onclick="clearChat('${c.uid}')">مسح</button></div>
+   <div class="msgs" id="msgs">${msgs.map(m=>`<div class="bub ${m.sender==="owner"?"c":"a"}">
+     ${m.product?`<span class="ctx">🛍️ استفسار عن: ${esc(m.product)}</span>`:""}
+     ${m.order_code?`<span class="ctx">🧾 طلب رقم: ${esc(m.order_code)}</span>`:""}
+     ${m.image?`<img src="${esc(fileUrl(m,m.image))}" style="max-width:100%;border-radius:10px;margin-bottom:6px">`:""}
+     ${esc(m.body||"")}<span class="tm">${tShort(m.created)}</span></div>`).join("")||`<div class="empty" style="margin:auto">ابدأ المحادثة 👇</div>`}</div>
+   <div class="sendrow"><input id="replyTxt" placeholder="اكتب ردك…" onkeydown="if(event.key==='Enter')sendReply()">
+     <button class="btn" onclick="sendReply()">إرسال</button></div>`;
+  const m=$("msgs"); if(m) m.scrollTop=m.scrollHeight;
+}
+async function sendReply(){
+  const el=$("replyTxt"); const text=(el.value||"").trim();
+  if(!text||!CUR_CONV) return;
+  const c=convs().find(x=>x.uid===CUR_CONV);
+  el.value="";
+  const body={user:CUR_CONV,sender:"owner",body:text,seen:true,cust_name:c?c.name:"عميل"};
+  const r=await api("/api/collections/messages/records",{method:"POST",body:JSON.stringify(body)});
+  if(r.status<400){ await loadAll(); paintThread(); } else toast("فشل الإرسال","bad");
+}
+async function clearChat(uid){
+  if(!confirm("هل تريد مسح جميع رسائل هذه المحادثة؟")) return;
+  const c=convs().find(x=>x.uid===uid); if(!c) return;
+  for(const m of c.msgs){ await api("/api/collections/messages/records/"+m.id,{method:"DELETE"}); }
+  CUR_CONV=null; toast("تم المسح","ok"); loadAll();
+}
+
+/* -------- auto reply -------- */
+function inQuietHours(){
+  const a=DATA.app; if(!a||!a.auto_reply) return false;
+  const f=String(a.work_from||"").trim(), t=String(a.work_to||"").trim();
+  if(!/^\d{1,2}:\d{2}$/.test(f)||!/^\d{1,2}:\d{2}$/.test(t)) return true;
+  const now=new Date(); const cur=now.getHours()*60+now.getMinutes();
+  const [fh,fm]=f.split(":").map(Number), [th,tm]=t.split(":").map(Number);
+  const from=fh*60+fm, to=th*60+tm;
+  return from<=to ? (cur>=from&&cur<to) : (cur>=from||cur<to);
+}
+async function autoReplyTick(){
+  if(!inQuietHours()) return;
+  const done=JSON.parse(localStorage.getItem("salfi_autoreply")||"[]");
+  for(const c of convs()){
+    const msgs=c.msgs.slice().sort((a,b)=>new Date(a.created)-new Date(b.created));
+    const last=msgs[msgs.length-1]; if(!last||last.sender!=="customer") continue;
+    if(Date.now()-new Date(last.created).getTime()<3*60*1000) continue;
+    if(done.includes(last.id)) continue;
+    await api("/api/collections/messages/records",{method:"POST",body:JSON.stringify({user:c.uid,sender:"bot",body:DATA.app.auto_reply,seen:true,cust_name:c.name})});
+    done.push(last.id); localStorage.setItem("salfi_autoreply",JSON.stringify(done.slice(-200)));
+  }
+}
+
+/* ---------------- notifications ---------------- */
+function fillUserSelect(){
+  const sel=$("n_user"); if(!sel) return;
+  const cur=sel.value;
+  const users=[...new Set(DATA.messages.map(m=>m.user).filter(Boolean))];
+  const names={}; DATA.messages.forEach(m=>{ if(m.user&&m.cust_name) names[m.user]=m.cust_name; });
+  sel.innerHTML=`<option value="">— لكل العملاء —</option>`+users.map(u=>`<option value="${u}" ${cur===u?"selected":""}>${esc(names[u]||u.slice(0,8))}</option>`).join("");
+  const ps=$("n_product"); if(ps){ const cp=ps.value;
+    ps.innerHTML=`<option value="">— بدون —</option>`+DATA.products.map(p=>`<option value="${p.id}" ${cp===p.id?"selected":""}>${esc(p.name_ar)}</option>`).join(""); }
+}
+async function sendNotif(){
+  const title=$("n_title").value.trim(), body=$("n_body").value.trim();
+  if(!title) return toast("اكتب عنوان الإشعار","bad");
+  const rec={title,body,icon:"🔔",seen_by:[]};
+  if($("n_product").value) rec.product=$("n_product").value;
+  if($("n_user").value) rec.user=$("n_user").value;
+  const r=await api("/api/collections/notifications/records",{method:"POST",body:JSON.stringify(rec)});
+  if(r.status<400){ $("n_title").value=""; $("n_body").value=""; toast("تم إرسال الإشعار 🔔","ok"); loadAll(); }
+  else toast("تعذر الإرسال","bad");
+}
+function renderNotifications(){
+  const list=DATA.notifications||[];
+  $("notifList").innerHTML=list.length?list.map(n=>{
+    const pr=DATA.products.find(p=>p.id===n.product);
+    return `<div class="notifcard"><div class="row"><b>${esc(n.title||"")}</b><div class="spacer"></div>
+      <button class="btn danger sm" onclick="delNotif('${n.id}')">حذف</button></div>
+      <p>${esc(n.body||"")}</p>
+      <div class="mini" style="margin-top:8px">${pr?"🛍️ "+esc(pr.name_ar)+" · ":""}${n.user?"👤 عميل محدد":"👥 لكل العملاء"} · ${dt(n.created)}</div></div>`;
+  }).join(""):`<div class="empty"><div class="big">🔔</div>لا توجد إشعارات مرسلة</div>`;
+}
+async function delNotif(id){ if(!confirm("هل تريد حذف هذا الإشعار؟"))return; await api("/api/collections/notifications/records/"+id,{method:"DELETE"}); toast("تم الحذف","ok"); loadAll(); }
+
+/* ---------------- reviews ---------------- */
+function stars(n){ n=Math.max(0,Math.min(5,Number(n)||0)); return "★".repeat(n)+"☆".repeat(5-n); }
+function renderReviews(){
+  const list=DATA.reviews||[];
+  $("reviewList").innerHTML=list.length?list.map(r=>{
+    const p=DATA.products.find(x=>x.id===r.product);
+    return `<div class="item" style="align-items:flex-start">
+      <div class="av">${esc((r.name||"ع")[0])}</div>
+      <div class="t"><b>${esc(r.name||"عميل")} · <span class="stars">${stars(r.stars)}</span></b>
+        <span>${esc(p?p.name_ar:"منتج محذوف")} · ${r.approved?"<span class='pill p-delivered'>منشور</span>":"<span class='pill p-new'>بانتظار المراجعة</span>"}</span>
+        <div style="margin-top:6px;font-size:13.5px;line-height:1.6">${esc(r.body||"")}</div></div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <button class="btn ghost sm" onclick="approveReview('${r.id}',${!r.approved})">${r.approved?"إخفاء":"اعتماد"}</button>
+        <button class="btn danger sm" onclick="delReview('${r.id}')">حذف</button></div></div>`;
+  }).join(""):`<div class="empty"><div class="big">⭐</div>لا توجد تقييمات حتى الآن</div>`;
+}
+async function approveReview(id,v){ await api("/api/collections/reviews/records/"+id,{method:"PATCH",body:JSON.stringify({approved:v})}); toast("تم","ok"); loadAll(); }
+async function delReview(id){ if(!confirm("هل تريد حذف هذا التقييم؟"))return; await api("/api/collections/reviews/records/"+id,{method:"DELETE"}); toast("تم الحذف","ok"); loadAll(); }
+
+/* ---------------- reports ---------------- */
+function renderReports(){
+  const t=dayStart(new Date());
+  const wk=new Date(Date.now()-7*864e5), mo=new Date(Date.now()-30*864e5);
+  const sum=a=>a.reduce((x,o)=>x+Number(o.total||0),0);
+  const today=DATA.orders.filter(o=>new Date(o.created)>=t);
+  const week=DATA.orders.filter(o=>new Date(o.created)>=wk);
+  const month=DATA.orders.filter(o=>new Date(o.created)>=mo);
+  $("reportStats").innerHTML=`
+   <div class="stat"><div class="k">مبيعات اليوم</div><div class="v">${money(sum(today))} <small>د.ل</small></div></div>
+   <div class="stat"><div class="k">آخر ٧ أيام</div><div class="v">${money(sum(week))} <small>د.ل</small></div></div>
+   <div class="stat"><div class="k">آخر ٣٠ يوم</div><div class="v">${money(sum(month))} <small>د.ل</small></div></div>
+   <div class="stat"><div class="k">متوسط الطلب</div><div class="v">${money(DATA.orders.length?sum(DATA.orders)/DATA.orders.length:0)} <small>د.ل</small></div></div>`;
+  const cnt={};
+  DATA.orders.forEach(o=>(o.items||[]).forEach(it=>{ cnt[it.name_ar]=(cnt[it.name_ar]||0)+Number(it.qty||0); }));
+  const tops=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  $("topProducts").innerHTML=tops.length?tops.map(([n,q])=>`<div class="item"><div class="av">📦</div><div class="t"><b>${esc(n)}</b></div><div class="price">${q} قطعة</div></div>`).join(""):`<div class="empty">لا توجد بيانات</div>`;
+  const byC={};
+  DATA.orders.forEach(o=>{ const k=o.cust_name||o.phone||"عميل"; byC[k]=byC[k]||{n:0,t:0}; byC[k].n++; byC[k].t+=Number(o.total||0); });
+  const topc=Object.entries(byC).sort((a,b)=>b[1].t-a[1].t).slice(0,8);
+  $("topCustomers").innerHTML=topc.length?topc.map(([n,v])=>`<div class="item"><div class="av">${esc(n[0]||"ع")}</div><div class="t"><b>${esc(n)}</b><span>${v.n} طلب</span></div><div class="price">${money(v.t)} د.ل</div></div>`).join(""):`<div class="empty">لا توجد بيانات</div>`;
+}
+
+/* ---------------- categories ---------------- */
+function renderCats(){
+  const cats=DATA.categories.slice().sort((a,b)=>Number(a.sort||0)-Number(b.sort||0));
+  $("catList").innerHTML=cats.length?cats.map(c=>{
+    const n=DATA.products.filter(p=>p.category===c.id).length;
+    return `<div class="item"><div class="av">🗂️</div>
+      <div class="t"><b>${esc(c.name_ar)}</b><span>${esc(c.name_en||"")} · ${n} منتج</span></div>
+      <button class="btn ghost sm" onclick="openCat('${c.id}')">تعديل</button>
+      <button class="btn danger sm" onclick="delCat('${c.id}')">حذف</button></div>`;}).join("")
+    :`<div class="empty"><div class="big">🗂️</div>لا توجد أقسام</div>`;
+}
+function openCat(id){
+  const c=id?DATA.categories.find(x=>x.id===id):{};
+  $("mTitle").firstChild.textContent=id?"تعديل قسم":"قسم جديد";
+  $("mBody").innerHTML=`<div class="f"><label>الاسم (عربي)</label><input id="c_ar" value="${esc(c.name_ar||"")}"></div>
+   <div class="f"><label>Name (English)</label><input id="c_en" value="${esc(c.name_en||"")}"></div>
+   <div class="f"><label>الترتيب</label><input id="c_sort" type="number" value="${Number(c.sort||0)}"></div>
+   <button class="btn full" onclick="saveCat('${id||""}')">حفظ</button>`;
+  openModal();
+}
+async function saveCat(id){
+  const body={name_ar:$("c_ar").value.trim(),name_en:$("c_en").value.trim(),sort:Number($("c_sort").value||0)};
+  if(!body.name_ar) return toast("اكتب اسم القسم","bad");
+  const path=id?`/api/collections/categories/records/${id}`:"/api/collections/categories/records";
+  const r=await api(path,{method:id?"PATCH":"POST",body:JSON.stringify(body)});
+  if(r.status<400){ closeModal(); toast("تم ✅","ok"); loadAll(); } else toast("خطأ","bad");
+}
+async function delCat(id){
+  if(!confirm("هل تريد حذف هذا القسم؟ ستبقى المنتجات موجودة.")) return;
+  await api("/api/collections/categories/records/"+id,{method:"DELETE"}); toast("تم الحذف","ok"); loadAll();
+}
+
+/* ---------------- coupons ---------------- */
+function renderCoupons(){
+  const cs=DATA.coupons;
+  $("couponList").innerHTML=cs.length?cs.map(c=>`<div class="item"><div class="av">🎟️</div>
+    <div class="t"><b>${esc(c.code)}</b><span>${c.type==="percent"?c.value+"%":money(c.value)+" د.ل"} · أقل مبلغ ${money(c.min_total)} · ${c.active?"مفعّل":"موقوف"}</span></div>
+    <button class="btn ghost sm" onclick="openCoupon('${c.id}')">تعديل</button>
+    <button class="btn danger sm" onclick="delCoupon('${c.id}')">حذف</button></div>`).join("")
+    :`<div class="empty"><div class="big">🎟️</div>لا توجد كوبونات</div>`;
+}
+function openCoupon(id){
+  const c=id?DATA.coupons.find(x=>x.id===id):{type:"percent",active:true};
+  $("mTitle").firstChild.textContent=id?"تعديل كوبون":"كوبون جديد";
+  $("mBody").innerHTML=`<div class="f"><label>الكود</label><input id="k_code" value="${esc(c.code||"")}" placeholder="SALFI10"></div>
+   <div class="two"><div class="f"><label>النوع</label><select id="k_type">
+     <option value="percent" ${c.type!=="fixed"?"selected":""}>نسبة %</option>
+     <option value="fixed" ${c.type==="fixed"?"selected":""}>مبلغ ثابت</option></select></div>
+    <div class="f"><label>القيمة</label><input id="k_val" type="number" step="0.5" value="${Number(c.value||0)}"></div></div>
+   <div class="two"><div class="f"><label>أقل مبلغ للطلب</label><input id="k_min" type="number" step="0.5" value="${Number(c.min_total||0)}"></div>
+    <div class="f"><label>الحالة</label><select id="k_act"><option value="1" ${c.active?"selected":""}>مفعّل</option>
+     <option value="0" ${!c.active?"selected":""}>موقوف</option></select></div></div>
+   <button class="btn full" onclick="saveCoupon('${id||""}')">حفظ</button>`;
+  openModal();
+}
+async function saveCoupon(id){
+  const body={code:$("k_code").value.trim().toUpperCase(),type:$("k_type").value,
+    value:Number($("k_val").value||0),min_total:Number($("k_min").value||0),active:$("k_act").value==="1"};
+  if(!body.code) return toast("اكتب الكود","bad");
+  const path=id?`/api/collections/coupons/records/${id}`:"/api/collections/coupons/records";
+  const r=await api(path,{method:id?"PATCH":"POST",body:JSON.stringify(body)});
+  if(r.status<400){ closeModal(); toast("تم ✅","ok"); loadAll(); } else toast("خطأ","bad");
+}
+async function delCoupon(id){ if(!confirm("هل تريد حذف هذا الكوبون؟"))return;
+  await api("/api/collections/coupons/records/"+id,{method:"DELETE"}); toast("تم الحذف","ok"); loadAll(); }
+
+/* ---------------- settings ---------------- */
+let ZONES=[];
+function fillSettings(){
+  if(FORM_DIRTY) return;                     // المستخدم بيكتب → ما نمسحش كتابته
+  if(document.activeElement && document.activeElement.closest && document.activeElement.closest("#pg-settings")) return;
+  const s=DATA.config||{};
+  const set=(id,v)=>{const e=$(id);if(e)e.value=v==null?"":v};
+  ["store_ar","store_en","tagline_ar","tagline_en","whatsapp","phone","address_ar","address_en","currency_ar",
+   "currency_en","announcement_ar","announcement_en","about_ar","about_en","transfer_info_ar","instagram","facebook","tiktok"]
+   .forEach(k=>set("s_"+k,s[k]));
+  set("s_free_ship_over",s.free_ship_over||0);
+  if($("s_cod")) $("s_cod").checked=s.cod!==false;
+  if($("s_transfer")) $("s_transfer").checked=s.transfer!==false;
+  ZONES=Array.isArray(s.zones)?JSON.parse(JSON.stringify(s.zones)):[];
+  renderZones();
+  if($("a_email") && !$("a_email").value) $("a_email").value=EMAIL;
+  const a=DATA.app||{};
+  if($("a_lock")) $("a_lock").checked=a.panel_lock!==false;
+  if($("b_auto")) $("b_auto").value=a.auto_reply||"";
+  if($("b_from")) $("b_from").value=a.work_from||"";
+  if($("b_to")) $("b_to").value=a.work_to||"";
+  if($("b_low")) $("b_low").value=Number(a.low_stock||0);
+}
+function pbMsg(d){
+  const m=String((d&&(d.message||(d.data&&d.data.email&&d.data.email.message)))||"");
+  if(/email is invalid or already in use/i.test(m)) return "البريد غير صحيح أو مستخدم بالفعل";
+  if(/failed to authenticate|invalid credentials/i.test(m)) return "كلمة المرور الحالية غير صحيحة";
+  if(/password/i.test(m) && /short|least|8/i.test(m)) return "كلمة المرور قصيرة جدًا";
+  if(/failed to update record/i.test(m)) return "السيرفر رفض التحديث — حاول مرة أخرى";
+  if(/requested resource wasn't found|not found/i.test(m)) return "السجل غير موجود على السيرفر — أعد تحميل اللوحة ثم حاول";
+  return m || "حصل خطأ غير متوقع";
+}
+let PENDING_EMAIL="";
+async function saveAccount(){
+  if(!UID) return toast("سجّل الدخول الأول","bad");
+  const email=($("a_email").value||"").trim().replace(/\s+/g,"");
+  const oldPw=$("a_old").value, n1=$("a_new").value, n2=$("a_new2").value;
+  const done=[];
+
+  /* 1) كلمة المرور — وبعدها نجدّد الجلسة فورًا (السيرفر يبطل التوكن عند التغيير) */
+  if(n1){
+    if(n1.length<8) return toast("كلمة المرور 8 أحرف على الأقل","bad");
+    if(n1!==n2) return toast("كلمتا المرور غير متطابقتين","bad");
+    if(!oldPw) return toast("اكتب كلمة المرور الحالية","bad");
+    const r=await api("/api/collections/users/records/"+UID,{method:"PATCH",
+      body:JSON.stringify({oldPassword:oldPw,password:n1,passwordConfirm:n2})});
+    if(!(r.status>=200 && r.status<400)){
+      return toast("تعذر تغيير كلمة المرور: "+apiErr(r.data,"راجع كلمة المرور الحالية"),"bad");
+    }
+    // الجلسة القديمة انتهت صلاحيتها الآن — ندخل من جديد بنفس الكلمة الجديدة
+    const re=await api("/api/collections/users/auth-with-password",{method:"POST",
+      body:JSON.stringify({identity:EMAIL,password:n1})});
+    if(re.status>=200 && re.status<400 && re.data && re.data.token){
+      T=re.data.token; UID=re.data.record?re.data.record.id:UID;
+      localStorage.setItem("salfi_tok",T); localStorage.setItem("salfi_uid",UID);
+      if(re.data.refreshToken){ REFRESH=re.data.refreshToken; localStorage.setItem("salfi_ref",REFRESH); }
+    } else {
+      showRelogin();
+      toast("تم تغيير كلمة المرور ✅ — سجّل الدخول بالكلمة الجديدة","ok");
+      return;
+    }
+    $("a_old").value=""; $("a_new").value=""; $("a_new2").value="";
+    done.push("كلمة المرور");
+  }
+
+  /* 2) بريد الدخول — عبر طلب تأكيد يوصلك على البريد الجديد */
+  if(email && email!==EMAIL){
+    if(!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(email)){
+      toast(done.length?"تم تغيير كلمة المرور ✅ — والبريد غير مكتمل، اكتبه كامل مثل name@gmail.com":"البريد غير مكتمل — اكتبه كامل مثل name@gmail.com","bad");
+      return;
+    }
+    if(!oldPw){ toast("اكتب كلمة المرور الحالية لتأكيد تغيير البريد","bad"); return; }
+
+    // (أ) مسار السيرفر المباشر (pb_hooks) — الأسهل إن كان مفعّلًا
+    const hk=await api("/api/salfi/change-email",{method:"POST",
+      body:JSON.stringify({newEmail:email,password:oldPw})});
+    if(hk.status>=200 && hk.status<400 && hk.data && hk.data.email===email){
+      EMAIL=email; localStorage.setItem("salfi_email",EMAIL);
+      $("a_email").value=EMAIL;
+      const re2=await api("/api/collections/users/auth-with-password",{method:"POST",
+        body:JSON.stringify({identity:email,password:oldPw})});
+      if(re2.status>=200 && re2.status<400 && re2.data && re2.data.token){
+        T=re2.data.token; localStorage.setItem("salfi_tok",T);
+      } else { showRelogin(); }
+      done.push("البريد");
+      if(done.length) toast("تم تغيير "+done.join(" و")+" ✅","ok");
+      return;
+    }
+    if(hk.status!==404 && hk.status!==0 && hk.status!==405){
+      toast("تعذر تغيير البريد: "+apiErr(hk.data,"راجع كلمة المرور الحالية"),"bad");
+      return;
+    }
+
+    // (ب) طلب تأكيد يوصلك على البريد الجديد
+    const rq=await api("/api/collections/users/request-email-change",{method:"POST",
+      body:JSON.stringify({newEmail:email})});
+    if(rq.status===204 || rq.status===200){
+      PENDING_EMAIL=email;
+      $("a_codeBox").style.display="block";
+      toast("أرسلنا رمز تأكيد على البريد الجديد — اكتبه في الخانة ثم اضغط «تأكيد البريد»","ok");
+      return;
+    }
+    // سيرفر لا يرسل بريدًا: نجرّب التغيير المباشر (يعمل في بعض إصدارات PocketBase)
+    const dir=await api("/api/collections/users/records/"+UID,{method:"PATCH",
+      body:JSON.stringify({email:email,emailConfirm:email,oldPassword:oldPw})});
+    if(dir.status>=200 && dir.status<400 && dir.data && dir.data.email===email){
+      EMAIL=email; localStorage.setItem("salfi_email",EMAIL);
+      $("a_email").value=EMAIL; done.push("البريد");
+    } else {
+      $("a_email").value=EMAIL;
+      toast("تعذر تغيير البريد: السيرفر لا يسمح بتغييره من اللوحة (يحتاج إرسال بريد من السيرفر أو تغييره من لوحة المشرف)","bad");
+      return;
+    }
+  }
+
+  if(done.length) toast("تم تغيير "+done.join(" و")+" ✅","ok");
+  else if(!PENDING_EMAIL) toast("لم يتم تغيير أي شيء — املأ كلمة المرور أو البريد","bad");
+}
+
+async function confirmEmailChange(){
+  if(!PENDING_EMAIL) return toast("ابدأ بتغيير البريد أولًا","bad");
+  const code=($("a_code").value||"").trim();
+  const oldPw=$("a_old").value;
+  if(!code) return toast("اكتب الرمز الذي وصلك","bad");
+  if(!oldPw) return toast("اكتب كلمة المرور الحالية","bad");
+  const r=await api("/api/collections/users/confirm-email-change",{method:"POST",
+    body:JSON.stringify({token:code,password:oldPw})});
+  if(r.status>=200 && r.status<400){
+    EMAIL=PENDING_EMAIL; PENDING_EMAIL="";
+    localStorage.setItem("salfi_email",EMAIL);
+    $("a_email").value=EMAIL; $("a_codeBox").style.display="none"; $("a_code").value="";
+    $("a_old").value="";
+    toast("تم تغيير بريد الدخول ✅ — استخدمه في الدخول القادم","ok");
+  } else {
+    toast("تعذر تأكيد البريد: "+apiErr(r.data,"الرمز غير صحيح أو منتهي"),"bad");
+  }
+}
+
+async function saveAppSettings(silent){
+  const body={
+    panel_lock: $("a_lock") ? $("a_lock").checked : true,
+    auto_reply: $("b_auto") ? $("b_auto").value : "",
+    work_from: $("b_from") ? $("b_from").value.trim() : "",
+    work_to: $("b_to") ? $("b_to").value.trim() : "",
+    low_stock: Number(($("b_low")||{}).value||0),
+    notify_sound: true
+  };
+  if(body.work_from && !/^\d{1,2}:\d{2}$/.test(body.work_from)) return toast("وقت البداية بصيغة 22:00","bad");
+  if(body.work_to && !/^\d{1,2}:\d{2}$/.test(body.work_to)) return toast("وقت النهاية بصيغة 09:00","bad");
+  const res=await saveRecord("app_settings", APP_ID, body);
+  const r=res.r;
+  if(r.status>=200 && r.status<400){
+    if(res.id) APP_ID=res.id;
+    FORM_DIRTY=false;
+    if(!silent) toast("تم حفظ إعدادات الرد التلقائي ✅","ok");
+    await loadAll();
+  } else {
+    let fieldMsg="";
+    try{
+      const d=r.data&&r.data.data;
+      if(d&&typeof d==="object") fieldMsg=Object.keys(d).map(k=>String((d[k]&&d[k].message)||"")).filter(Boolean).join(" · ");
+    }catch(e){}
+    if(!silent) toast("تعذر الحفظ: "+(fieldMsg || apiErr(r.data,"حاول مرة أخرى")),"bad");
+  }
+}
+function renderZones(force){
+  if(!force && FORM_DIRTY) return;
+  const ae=document.activeElement;
+  if(!force && ae && ae.closest && ae.closest("#zoneList")) return;
+  $("zoneList").innerHTML=ZONES.map((z,i)=>`<div class="zone">
+   <input value="${esc(z.name_ar||"")}" placeholder="المنطقة" oninput="ZONES[${i}].name_ar=this.value">
+   <input value="${esc(z.name_en||"")}" placeholder="English" oninput="ZONES[${i}].name_en=this.value">
+   <input type="number" step="0.5" value="${Number(z.price||0)}" style="max-width:100px" oninput="ZONES[${i}].price=Number(this.value)">
+   <button class="btn danger sm" onclick="ZONES.splice(${i},1);renderZones()">✕</button></div>`).join("")
+   ||`<div class="mini">لا توجد مناطق — أضف منطقة</div>`;
+}
+function addZone(){ ZONES.push({id:"z"+Date.now(),name_ar:"",name_en:"",price:10}); renderZones(); }
+async function saveSettings(){
+  const body={store_ar:$("s_store_ar").value,store_en:$("s_store_en").value,
+    tagline_ar:$("s_tagline_ar").value,tagline_en:$("s_tagline_en").value,
+    whatsapp:$("s_whatsapp").value.replace(/[^0-9]/g,""),phone:$("s_phone").value,
+    address_ar:$("s_address_ar").value,address_en:$("s_address_en").value,
+    currency_ar:$("s_currency_ar").value,currency_en:$("s_currency_en").value,
+    announcement_ar:$("s_announcement_ar").value,announcement_en:$("s_announcement_en").value,
+    about_ar:$("s_about_ar").value,about_en:$("s_about_en").value,
+    transfer_info_ar:$("s_transfer_info_ar").value,
+    free_ship_over:Number($("s_free_ship_over").value||0),
+    instagram:$("s_instagram").value,facebook:$("s_facebook").value,tiktok:$("s_tiktok").value,
+    cod:$("s_cod").checked,transfer:$("s_transfer").checked,
+    zones:ZONES.filter(z=>String(z.name_ar||"").trim())};
+  const res=await saveRecord("config", CONFIG_ID, body);
+  const r=res.r;
+  if(r.status>=200 && r.status<400){
+    if(res.id) CONFIG_ID=res.id;
+    FORM_DIRTY=false; toast("تم حفظ بيانات المتجر ✅","ok"); await loadAll();
+  } else toast("تعذر الحفظ: "+apiErr(r.data),"bad");
+}
+
+/* ---------------- dirty tracking: منع مسح الخانات أثناء الكتابة ---------------- */
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t && t.closest && t.closest("#pg-settings")) FORM_DIRTY=true;
+},true);
+document.addEventListener("change",e=>{
+  const t=e.target;
+  if(t && t.closest && t.closest("#pg-settings")) FORM_DIRTY=true;
+},true);
+
+/* ---------------- modal ---------------- */
+function openModal(){ $("modal").classList.add("on") }
+function closeModal(){ $("modal").classList.remove("on") }
+$("modal").addEventListener("click",e=>{ if(e.target.id==="modal") closeModal() });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeModal() });
+$("l_pw").addEventListener("keydown",e=>{ if(e.key==="Enter") doLogin() });
+
+if(T) boot(); else $("login").style.display="flex";
+</script>
+</body>
+</html>
