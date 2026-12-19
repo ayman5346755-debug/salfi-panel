@@ -55,3 +55,4 @@ for (const t of targets) {
 }
 console.log(JSON.stringify({ targets: targets.length, ok, bad }));
 if (targets.length === 0) { console.log('no devices registered'); process.exit(0); }
+if (ok === 0 && bad > 0) { console.log('FCM_SEND_FAILED all targets'); process.exit(1); }
