@@ -1,0 +1,37 @@
+name: notify
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: 'Notification title'
+        required: true
+      body:
+        description: 'Notification body'
+        required: true
+      topic:
+        description: 'Optional topic (e.g. all)'
+        required: false
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: 'projects/1001221303411/locations/global/workloadIdentityPools/github/providers/github-oidc'
+          service_account: 'firebase-adminsdk-fbsvc@salfi-store.iam.gserviceaccount.com'
+          token_format: access_token
+          access_token_scopes: 'https://www.googleapis.com/auth/firebase.messaging,https://www.googleapis.com/auth/datastore'
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node .github/scripts/send.js
+        env:
+          ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          TITLE: ${{ inputs.title }}
+          BODY: ${{ inputs.body }}
+          TOPIC: ${{ inputs.topic }}
